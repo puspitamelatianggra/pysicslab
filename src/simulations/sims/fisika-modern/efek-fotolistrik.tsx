@@ -442,7 +442,7 @@ export default function EfekFotolistrik() {
                 <Panel judul="Grafik Eₖ maks terhadap f" ikon={<IconChartDots size={18} stroke={2.5} aria-hidden="true" />}>
                     <GrafikHidup
                         ambil={ambilGrafik}
-                        rasio={1.7}
+                        rasio={1.4}
                         deskripsi={`Grafik energi kinetik maksimum terhadap frekuensi untuk ${logam.nama}. Ada ${titikIni.length} titik data. ${hHasil ? `Kemiringan garis ${angkaIlmiah(hHasil, 2)} elektronvolt sekon.` : 'Garis terbaik belum ada.'} Keadaan sekarang: f ${angka(f14, 1)} kali sepuluh pangkat empat belas hertz, Eₖ ${angka(ek, 2)} elektronvolt.`}
                         keterangan={[
                             { nama: 'garis terbaik', warna: warnaSim().oranye },

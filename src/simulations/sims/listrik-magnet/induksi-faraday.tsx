@@ -333,7 +333,8 @@ export default function InduksiFaraday() {
         const eps = k.eps;
         const yKawat = u.bawahKumparan + u.jarakKawat;
         const xLuar = gm.r + Math.max(26, 0.06 * w);
-        const ujungKumparan = u.panjangKumparan / 2;
+        // Kawat keluar dari titik paling bawah lilitan pertama dan terakhir, supaya tersambung ke kumparan
+        const ujungKumparan = sisiLilitan / 2;
 
         label(ctx, `N = ${p.n}`, xc, (u.bawahKumparan + yKawat) / 2, { rata: 'center', ukuran: Math.min(ukLabel, 13), latar: c.lime });
 
@@ -508,8 +509,8 @@ export default function InduksiFaraday() {
             grafik={
                 <Panel judul="Fluks dan ggl terhadap waktu" ikon={<IconChartDots size={18} stroke={2.5} aria-hidden="true" />}>
                     <div className="space-y-3">
-                        <GrafikHidup ambil={ambilFluks} rasio={2.6} deskripsi={deskripsiFluks} />
-                        <GrafikHidup ambil={ambilEps} rasio={2.6} deskripsi={deskripsiEps} />
+                        <GrafikHidup ambil={ambilFluks} rasio={1.9} deskripsi={deskripsiFluks} />
+                        <GrafikHidup ambil={ambilEps} rasio={1.9} deskripsi={deskripsiEps} />
                     </div>
                     <p className="text-xs text-muted mt-2">Sumbu waktu kedua grafik sejajar. Bandingkan: ε besar saat Φ berubah cepat, ε nol saat Φ di puncak.</p>
                 </Panel>

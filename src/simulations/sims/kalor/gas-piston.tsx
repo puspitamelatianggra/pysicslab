@@ -530,7 +530,7 @@ export default function GasPiston() {
             rumus={<RumusHidup baris={barisRumus} catatan={catatanRumus} />}
             grafik={
                 <Panel judul="Diagram P–V" ikon={<IconChartDots size={18} stroke={2.5} aria-hidden="true" />}>
-                    <Panggung gambar={gambarPV} deskripsi={deskripsiGrafik} rasio={1.7} tinggiMin={210} />
+                    <Panggung gambar={gambarPV} deskripsi={deskripsiGrafik} rasio={1.4} tinggiMin={210} />
                     <ul className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs font-semibold text-foreground">
                         <li>Titik 1: awal</li>
                         <li>Titik 2: tujuan</li>

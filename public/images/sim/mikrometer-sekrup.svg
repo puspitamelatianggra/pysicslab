@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Mikrometer sekrup dengan bingkai berbentuk U menjepit kawat di antara landasan dan poros">
+  <rect width="320" height="200" fill="#FFFFFF"/>
+  <!-- bingkai U -->
+  <path d="M40,88 V130 Q40,160 70,160 H140 Q168,160 168,118" fill="none" stroke="#1A1A1A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40,88 V130 Q40,160 70,160 H140 Q168,160 168,118" fill="none" stroke="#FF6B00" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- landasan, kawat, poros -->
+  <rect x="34" y="78" width="30" height="24" fill="#DDD8CF" stroke="#1A1A1A" stroke-width="2"/>
+  <circle cx="71" cy="90" r="7" fill="#FF6B00" stroke="#1A1A1A" stroke-width="2"/>
+  <rect x="78" y="78" width="78" height="24" fill="#DDD8CF" stroke="#1A1A1A" stroke-width="2"/>
+  <!-- selubung luar dengan skala utama -->
+  <rect x="156" y="72" width="44" height="36" fill="#FFF7ED" stroke="#1A1A1A" stroke-width="2"/>
+  <path d="M156,90 H200" stroke="#1A1A1A" stroke-width="2"/>
+  <path d="M162,90 V82 M172,90 V82 M182,90 V82 M192,90 V82 M167,90 V98 M177,90 V98 M187,90 V98 M197,90 V98" stroke="#1A1A1A" stroke-width="1.5"/>
+  <!-- selubung putar -->
+  <rect x="200" y="62" width="74" height="56" fill="#C5FA00" stroke="#1A1A1A" stroke-width="2.5"/>
+  <path d="M200,70 H212 M200,78 H210 M200,90 H216 M200,102 H210 M200,110 H212" stroke="#1A1A1A" stroke-width="1.5"/>
+  <!-- pemutar -->
+  <rect x="274" y="74" width="34" height="32" fill="#DDD8CF" stroke="#1A1A1A" stroke-width="2"/>
+  <path d="M282,74 V106 M290,74 V106 M298,74 V106" stroke="#1A1A1A" stroke-width="1.2"/>
+  <rect x="196" y="140" width="110" height="26" fill="#C5FA00" stroke="#1A1A1A" stroke-width="1.5"/>
+  <text x="251" y="158" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-size="14" font-weight="700" fill="#1A1A1A">± 0,01 mm</text>
+</svg>

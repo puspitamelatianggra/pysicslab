@@ -492,7 +492,7 @@ export default function GerakParabola() {
                     </div>
                     <GrafikHidup
                         ambil={ambilGrafik}
-                        rasio={1.9}
+                        rasio={1.4}
                         deskripsi={grafik === 'y'
                             ? `Grafik tinggi terhadap waktu. Saat ini t ${angka(kini.t, 2)} sekon, tinggi ${angka(kini.y, 1)} meter.`
                             : `Grafik komponen kecepatan terhadap waktu. Saat ini v x ${angka(kini.vx, 1)} dan v y ${angka(kini.vy, 1)} meter per sekon.`}

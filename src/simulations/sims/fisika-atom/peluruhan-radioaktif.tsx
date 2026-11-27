@@ -380,7 +380,7 @@ export default function PeluruhanRadioaktif() {
                 <Panel judul="Grafik inti tersisa terhadap waktu" ikon={<IconChartDots size={18} stroke={2.5} aria-hidden="true" />}>
                     <GrafikHidup
                         ambil={ambilGrafik}
-                        rasio={1.9}
+                        rasio={1.4}
                         deskripsi={`Grafik jumlah inti ${isotop.nama} terhadap waktu dalam ${isotop.satuan}. Sekarang tersisa ${sisa} dari ${n0} inti pada ${angka(tNyata, 2)} ${isotop.satuan}. Garis bantu tegak ada di satu, dua, dan tiga waktu paruh.${tampilTeori ? ' Kurva teori putus-putus.' : ''}`}
                         keterangan={[
                             { nama: 'simulasi' },

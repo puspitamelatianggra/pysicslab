@@ -538,7 +538,7 @@ export default function HamburanRutherford() {
             rumus={<RumusHidup baris={barisRumus} catatan={catatanRumus} />}
             grafik={
                 <Panel judul="Histogram sudut hambur" ikon={<IconChartBar size={18} stroke={2.5} aria-hidden="true" />}>
-                    <Panggung gambar={gambarHistogram} deskripsi={deskripsiHistogram} rasio={1.9} tinggiMin={190} />
+                    <Panggung gambar={gambarHistogram} deskripsi={deskripsiHistogram} rasio={1.4} tinggiMin={190} />
                     <p className="text-xs text-muted mt-2">
                         Hanya menghitung model yang sedang dipilih. Kotak oranye berisi partikel yang terpantul balik.
                     </p>

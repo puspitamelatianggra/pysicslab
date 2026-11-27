@@ -520,7 +520,7 @@ export default function RangkaianSeriParalel() {
                 <Panel judul="Arus total terhadap ε" ikon={<IconChartDots size={18} stroke={2.5} aria-hidden="true" />}>
                     <GrafikHidup
                         ambil={ambilGrafik}
-                        rasio={1.9}
+                        rasio={1.4}
                         deskripsi={`Grafik arus total terhadap ggl baterai untuk susunan ${nama}. Garisnya lurus: arus sebanding dengan ε. Saat ini ε ${angka(ggl, 1)} volt dan arus ${angka(hasil.arus, 2)} ampere.`}
                     />
                     <p className="text-xs text-muted mt-2">Garis lurus lewat titik nol berarti arus sebanding dengan ε. Ganti hambatan dan lihat kemiringannya berubah.</p>

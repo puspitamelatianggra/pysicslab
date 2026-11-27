@@ -423,7 +423,7 @@ export default function AsasBlack() {
                 <Panel judul="Suhu terhadap waktu" ikon={<IconChartDots size={18} stroke={2.5} aria-hidden="true" />}>
                     <GrafikHidup
                         ambil={ambilGrafik}
-                        rasio={1.9}
+                        rasio={1.4}
                         deskripsi={setimbang
                             ? `Grafik suhu terhadap waktu. Suhu zat panas turun dan suhu air naik, keduanya bertemu di ${angka(Tf, 1)} derajat Celsius.`
                             : `Grafik suhu terhadap waktu. Saat ini suhu zat panas ${angka(kini.T1, 1)} dan suhu air ${angka(kini.T2, 1)} derajat Celsius.`}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Jangka sorong menjepit kelereng di antara rahang luarnya, dengan skala utama dan skala nonius">
+  <rect width="320" height="200" fill="#FFFFFF"/>
+  <!-- batang dan skala utama -->
+  <rect x="14" y="40" width="296" height="24" fill="#DDD8CF" stroke="#1A1A1A" stroke-width="2"/>
+  <g stroke="#1A1A1A" stroke-width="1.2">
+    <path d="M42,40 V50 M54,40 V45 M66,40 V45 M78,40 V45 M90,40 V45 M102,40 V48 M114,40 V45 M126,40 V45 M138,40 V45 M150,40 V45 M162,40 V50 M174,40 V45 M186,40 V45 M198,40 V45 M210,40 V45 M222,40 V48 M234,40 V45 M246,40 V45 M258,40 V45 M270,40 V45 M282,40 V50 M294,40 V45"/>
+  </g>
+  <!-- rahang tetap -->
+  <path d="M14,64 H42 V150 L32,160 L14,100 Z" fill="#DDD8CF" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M26,40 V28 L40,18 H42 V40 Z" fill="#DDD8CF" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+  <!-- kelereng -->
+  <circle cx="83" cy="112" r="41" fill="#C5FA00" stroke="#1A1A1A" stroke-width="2.5"/>
+  <!-- rahang geser dan pelat nonius -->
+  <path d="M124,64 H156 V100 L134,160 L124,150 Z" fill="#FFE8D6" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M124,40 V18 H126 L140,28 V40 Z" fill="#FFE8D6" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="124" y="52" width="120" height="24" fill="#FFE8D6" stroke="#1A1A1A" stroke-width="2"/>
+  <g stroke="#1A1A1A" stroke-width="1.2">
+    <path d="M124,52 V62 M135,52 V58 M146,52 V58 M157,52 V58 M168,52 V58 M179,52 V60 M190,52 V58 M201,52 V58 M212,52 V58 M223,52 V58 M234,52 V62"/>
+  </g>
+  <circle cx="228" cy="34" r="7" fill="#DDD8CF" stroke="#1A1A1A" stroke-width="2"/>
+  <rect x="190" y="150" width="112" height="26" fill="#C5FA00" stroke="#1A1A1A" stroke-width="1.5"/>
+  <text x="246" y="168" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-size="14" font-weight="700" fill="#1A1A1A">± 0,1 mm</text>
+</svg>

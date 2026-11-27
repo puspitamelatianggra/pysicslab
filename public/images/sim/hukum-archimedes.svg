@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Balok digantung pada neraca pegas dicelupkan ke bejana luapan; zat cair yang terdesak tumpah ke gelas penampung">
+  <rect width="320" height="200" fill="#FFFFFF"/>
+  <path d="M0,186 H320" stroke="#1A1A1A" stroke-width="3"/>
+  <!-- tali dan neraca pegas -->
+  <path d="M130,0 V18" stroke="#1A1A1A" stroke-width="2"/>
+  <rect x="118" y="18" width="24" height="54" fill="#FFF7ED" stroke="#1A1A1A" stroke-width="2.5"/>
+  <path d="M130,22 L123,28 L137,34 L123,40 L137,46 L130,52" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+  <circle cx="130" cy="55" r="3" fill="#FF6B00" stroke="#1A1A1A" stroke-width="1.5"/>
+  <path d="M130,72 V92" stroke="#1A1A1A" stroke-width="1.5"/>
+  <rect x="56" y="34" width="54" height="22" fill="#C5FA00" stroke="#1A1A1A" stroke-width="1.5"/>
+  <text x="83" y="50" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A">2,6 N</text>
+  <!-- zat cair -->
+  <rect x="80" y="104" width="100" height="82" fill="#2563EB" fill-opacity="0.2"/>
+  <path d="M80,104 H180" stroke="#1A1A1A" stroke-width="2.5"/>
+  <!-- balok -->
+  <rect x="106" y="92" width="48" height="58" fill="#DDD8CF" stroke="#1A1A1A" stroke-width="2.5"/>
+  <!-- bejana luapan -->
+  <path d="M80,60 V186 H180 V108 L204,116" fill="none" stroke="#1A1A1A" stroke-width="3"/>
+  <path d="M180,60 V100 L204,108" fill="none" stroke="#1A1A1A" stroke-width="3"/>
+  <!-- aliran dan penampung -->
+  <rect x="198" y="114" width="5" height="46" fill="#2563EB" fill-opacity="0.6"/>
+  <rect x="196" y="160" width="50" height="26" fill="#2563EB" fill-opacity="0.2"/>
+  <path d="M196,160 H246" stroke="#1A1A1A" stroke-width="2"/>
+  <path d="M196,130 V186 H246 V130" fill="none" stroke="#1A1A1A" stroke-width="2.5"/>
+  <rect x="226" y="108" width="84" height="22" fill="#C5FA00" stroke="#1A1A1A" stroke-width="1.5"/>
+  <text x="268" y="124" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-size="12" font-weight="700" fill="#1A1A1A">tumpah 150 mL</text>
+</svg>

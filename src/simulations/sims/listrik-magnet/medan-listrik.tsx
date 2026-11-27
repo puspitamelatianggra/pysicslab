@@ -448,7 +448,7 @@ export default function MedanListrik() {
             }
             grafik={
                 <Panel judul="Gaya terhadap jarak" ikon={<IconChartDots size={18} stroke={2.5} aria-hidden="true" />}>
-                    <GrafikHidup ambil={ambilGrafik} rasio={1.9} deskripsi={deskripsiGrafik} keterangan={[{ nama: 'Kurva 1/r² untuk q₁ dan q₂ sekarang', putus: true }]} />
+                    <GrafikHidup ambil={ambilGrafik} rasio={1.4} deskripsi={deskripsiGrafik} keterangan={[{ nama: 'Kurva 1/r² untuk q₁ dan q₂ sekarang', putus: true }]} />
                     <p className="text-xs text-muted mt-2">Titik oranye menandai jarak sekarang. Ubah r dan lihat titiknya meluncur di kurva.</p>
                 </Panel>
             }

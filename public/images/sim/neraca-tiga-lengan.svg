@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Neraca tiga lengan dengan apel di piring, anting di ketiga lengan, dan jarum menunjuk nol">
+  <rect width="320" height="200" fill="#FFFFFF"/>
+  <!-- alas dan tiang -->
+  <rect x="12" y="170" width="296" height="14" fill="#DDD8CF" stroke="#1A1A1A" stroke-width="2"/>
+  <path d="M90,170 L104,108 H116 L130,170 Z" fill="#DDD8CF" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="290" y="134" width="8" height="36" fill="#DDD8CF" stroke="#1A1A1A" stroke-width="2"/>
+  <rect x="284" y="78" width="20" height="56" fill="#FFF7ED" stroke="#1A1A1A" stroke-width="2"/>
+  <path d="M284,106 H298" stroke="#1A1A1A" stroke-width="2.5"/>
+  <path d="M284,86 H290 M284,96 H290 M284,116 H290 M284,126 H290" stroke="#1A1A1A" stroke-width="1.2"/>
+  <!-- piring dan apel -->
+  <path d="M48,106 V70" stroke="#1A1A1A" stroke-width="3"/>
+  <rect x="14" y="64" width="68" height="6" fill="#DDD8CF" stroke="#1A1A1A" stroke-width="2"/>
+  <path d="M48,30 L50,20" stroke="#1A1A1A" stroke-width="2.5"/>
+  <circle cx="48" cy="46" r="18" fill="#FF6B00" stroke="#1A1A1A" stroke-width="2"/>
+  <ellipse cx="56" cy="24" rx="7" ry="3" fill="#C5FA00" stroke="#1A1A1A" stroke-width="1.5" transform="rotate(-20 56 24)"/>
+  <!-- lengan -->
+  <rect x="44" y="101" width="66" height="10" fill="#DDD8CF" stroke="#1A1A1A" stroke-width="2"/>
+  <rect x="104" y="72" width="24" height="68" fill="#DDD8CF" stroke="#1A1A1A" stroke-width="2"/>
+  <rect x="256" y="72" width="14" height="68" fill="#DDD8CF" stroke="#1A1A1A" stroke-width="2"/>
+  <path d="M270,102 L284,106 L270,110 Z" fill="#1A1A1A"/>
+  <rect x="128" y="74" width="128" height="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+  <rect x="128" y="100" width="128" height="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+  <rect x="128" y="126" width="128" height="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+  <g stroke="#1A1A1A" stroke-width="1.2" fill="none">
+    <path d="M134,74 L137,79 L140,74 M146,74 L149,79 L152,74 M158,74 L161,79 L164,74 M170,74 L173,79 L176,74 M182,74 L185,79 L188,74 M194,74 L197,79 L200,74 M206,74 L209,79 L212,74 M218,74 L221,79 L224,74 M230,74 L233,79 L236,74 M242,74 L245,79 L248,74"/>
+    <path d="M134,100 L137,105 L140,100 M157,100 L160,105 L163,100 M180,100 L183,105 L186,100 M203,100 L206,105 L209,100 M226,100 L229,105 L232,100 M249,100 L252,105 L255,100"/>
+    <path d="M137,126 V133 M149,126 V131 M161,126 V133 M173,126 V131 M185,126 V133 M197,126 V131 M209,126 V133 M221,126 V131 M233,126 V133 M245,126 V131"/>
+  </g>
+  <rect x="155" y="71" width="12" height="18" fill="#FF6B00" stroke="#1A1A1A" stroke-width="2"/>
+  <rect x="154" y="97" width="12" height="18" fill="#FF6B00" stroke="#1A1A1A" stroke-width="2"/>
+  <rect x="200" y="123" width="8" height="18" fill="#FF6B00" stroke="#1A1A1A" stroke-width="2"/>
+  <circle cx="110" cy="106" r="4" fill="#1A1A1A"/>
+</svg>

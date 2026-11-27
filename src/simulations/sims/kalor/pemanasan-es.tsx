@@ -584,7 +584,7 @@ export default function PemanasanEs() {
                     </div>
                     <GrafikHidup
                         ambil={ambilGrafik}
-                        rasio={1.9}
+                        rasio={1.4}
                         deskripsi={deskripsiGrafik}
                         keterangan={[
                             { nama: 'Suhu naik', warna: warnaSim().gelap },

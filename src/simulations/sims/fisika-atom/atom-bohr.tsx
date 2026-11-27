@@ -532,7 +532,7 @@ export default function AtomBohr() {
                     </div>
                     <GrafikHidup
                         ambil={ambilGrafik}
-                        rasio={1.9}
+                        rasio={1.4}
                         deskripsi={grafik === 'energi'
                             ? `Grafik energi tingkat terhadap n. E1 sama dengan minus 13,6 elektronvolt, makin besar n makin dekat ke nol dan jaraknya makin rapat. Titik oranye di n sama dengan ${ni}, titik lime di n sama dengan ${nf}.`
                             : `Grafik jari-jari orbit terhadap n. Jari-jari naik sebanding n kuadrat, dari 0,529 angstrom di n sama dengan 1. Titik oranye di n sama dengan ${ni}, titik lime di n sama dengan ${nf}.`}

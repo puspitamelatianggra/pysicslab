@@ -7,6 +7,8 @@
 
    Hubungan yang harus bisa ditemukan siswa:
    - a = 0 (GLB): jarak antarcap tetap dan kecepatan tidak berubah
+   - a ≠ 0 (GLBB): jarak antarcap bertambah (atau berkurang) sama besar tiap selang, a·Δt²;
+     dari diam dengan selang 1 s perbandingannya 1 : 3 : 5 : 7
    - a naik → kecepatan akhir naik sebanding
    - dari diam, t jadi 2 kali → perpindahan jadi 4 kali (sebanding t²)
    - a negatif → mobil melambat, berhenti sesaat, lalu berbalik arah
@@ -71,10 +73,27 @@ export function luasVT(m: Mobil, t: number, n = 400): number {
     return luas;
 }
 
+/** Cap pita ketik: posisi mobil tiap `selang` detik, mulai t = 0 sampai `lama`. */
+export function titikCap(m: Mobil, lama: number, selang: number): { t: number; s: number }[] {
+    const jumlah = Math.floor(lama / selang + 1e-9);
+    const hasil = [];
+    for (let n = 0; n <= jumlah; n++) hasil.push({ t: n * selang, s: posisi(m, n * selang) });
+    return hasil;
+}
+
+/**
+ * Jarak antarcap: perpindahan selama tiap selang, Δsₙ = s(n·Δt) − s((n−1)·Δt).
+ * GLB: semua sama. GLBB dari diam dengan selang 1 s: ½a·(1, 3, 5, 7, …), selisih tiap selang a·Δt².
+ */
+export function jarakAntarcap(m: Mobil, lama: number, selang: number): number[] {
+    const cap = titikCap(m, lama, selang);
+    return cap.slice(1).map((c, i) => c.s - cap[i].s);
+}
+
 /* ---------- 2. Komponen ---------- */
 
 type Status = 'siap' | 'jalan' | 'selesai';
-type Grafik = 's' | 'v' | 'a';
+type Grafik = 's' | 'v' | 'a' | 'pita';
 
 const BEBAS: Besaran[] = [
     { id: 'v0', label: 'kecepatan awal', simbol: 'v₀', satuan: 'm/s', desimal: 0 },
@@ -98,6 +117,8 @@ const PILIHAN_PANDANG = [40, 80, 150, 250, 400, 600]; // lebar lintasan dalam me
 const PX_PER_MS = 2.2; // panjang panah kecepatan: piksel per (m/s)
 const PX_PER_A = 9; // panjang panah percepatan: piksel per (m/s²)
 const BATAS_PANAH = 80;
+const TINGGI_BARIS_PITA = 30; // px, satu baris cap di pita ketik
+const RUANG_MOBIL = 62; // tinggi mobil + dua panah pada skala k = 1 (px)
 
 /** Bilangan di MathML; bilangan negatif diberi kurung supaya tanda tidak tertukar dengan operator. */
 function bil(x: number, desimal = 1): string {
@@ -114,6 +135,7 @@ export default function GerakLurus() {
     const [banding, setBanding] = useState(false);
     const [v02, setV02] = useState(10);
     const [a2, setA2] = useState(0);
+    const [selang, setSelang] = useState(1);
     const [grafik, setGrafik] = useState<Grafik>('v');
 
     const mobil1: Mobil = useMemo(() => ({ s0, v0, a }), [s0, v0, a]);
@@ -236,35 +258,76 @@ export default function GerakLurus() {
         garis(ctx, s.kiri, yPenggaris, s.kanan, yPenggaris, { tebal: 2 });
         label(ctx, 'm', s.kanan, yPenggaris - 8, { rata: 'right', ukuran: 11 });
 
-        const jalur = banding
-            ? [{ m: mobil1, y: h * 0.4, warna: c.lime, nama: 'Mobil 1' }, { m: mobil2, y: h * 0.8, warna: c.biru, nama: 'Mobil 2' }]
-            : [{ m: mobil1, y: h * 0.62, warna: c.lime, nama: 'Mobil' }];
+        // Tiap lajur: ruang mobil dan panah, lintasan, lalu pita ketik di bawahnya.
+        // Pita mendapat baris kedua kalau mobil berbalik arah, supaya cap sesudah balik tidak menimpa cap lama.
+        const JARAK_PITA = 8; // px dari lintasan ke pita
+        const RUANG_NAMA = 20; // px untuk keterangan di bawah pita
+        const jalur = (banding
+            ? [{ m: mobil1, warna: c.lime, nama: 'Mobil 1' }, { m: mobil2, warna: c.biru, nama: 'Mobil 2' }]
+            : [{ m: mobil1, warna: c.lime, nama: 'Mobil' }]
+        ).map((j) => {
+            const tb = waktuBerhenti(j.m);
+            const balik = tb !== null && tb < lama - 1e-9;
+            return { ...j, tb: tb ?? Infinity, balik, tinggiPita: (balik ? 2 : 1) * TINGGI_BARIS_PITA };
+        });
 
-        // Ukuran gambar mengikuti tinggi panggung: tinggi mobil 20% (15% untuk dua lajur), minimal 26 px.
+        // Ukuran mobil mengikuti ruang yang tersisa setelah pita, paling besar 20% tinggi panggung (15% untuk dua lajur).
         // k = faktor skala terhadap mobil rancangan setinggi 29 px.
-        const tinggiMobil = Math.max(26, h * (banding ? 0.15 : 0.2));
-        const k = tinggiMobil / 29;
+        const tersedia = yPenggaris - 12 - 8;
+        const tetap = jalur.reduce((jml, j) => jml + JARAK_PITA + j.tinggiPita + RUANG_NAMA, 0);
+        const kMaks = Math.max(26, h * (banding ? 0.15 : 0.2)) / 29;
+        const k = jepit((tersedia - tetap) / (RUANG_MOBIL * jalur.length), 0.8, kMaks);
+        const celah = Math.max(0, (tersedia - tetap - RUANG_MOBIL * k * jalur.length) / (jalur.length + 1));
         const ukuranTeks = Math.round(Math.min(18, 11 + k * 2));
         const tebalPanah = Math.min(5, 2 + k);
 
+        let kursor = 8 + celah;
         for (const j of jalur) {
-            const y = j.y;
+            const y = kursor + RUANG_MOBIL * k;
+            const atasPita = y + JARAK_PITA;
+            kursor = atasPita + j.tinggiPita + RUANG_NAMA + celah;
+
             // Lintasan
             garis(ctx, s.kiri, y, s.kanan, y, { tebal: 3 });
-            label(ctx, j.nama, s.kiri + 2, y + 8 + ukuranTeks, { ukuran: ukuranTeks - 1, tebal: 600, warna: c.redup });
+
+            // Pita ketik
+            kotak(ctx, s.kiri, atasPita, s.kanan - s.kiri, j.tinggiPita, { isi: c.krem, tebal: 2 });
+            if (j.balik) {
+                garis(ctx, s.kiri, atasPita + TINGGI_BARIS_PITA, s.kanan, atasPita + TINGGI_BARIS_PITA, { warna: c.kisi, tebal: 1.5, putus: [5, 4] });
+            }
+            label(
+                ctx,
+                `${j.nama}: cap tiap ${angka(selang, 1)} s${j.balik ? ', baris bawah setelah berbalik' : ''}`,
+                s.kiri + 2, atasPita + j.tinggiPita + 11,
+                { ukuran: 11, tebal: 600, warna: c.redup },
+            );
 
             // Garis start
             const xs = s.x(j.m.s0);
             garis(ctx, xs, y - 34 * k, xs, y, { tebal: 1.5, putus: [4, 3] });
 
-            // Cap posisi tiap 1 s
-            if (statusRef.current !== 'siap') {
-                for (let n = 1; n <= tt + 1e-9; n++) {
-                    const xc = s.x(posisi(j.m, n));
-                    garis(ctx, xc, y - 7 * k, xc, y + 7 * k, { tebal: 2 });
-                    bulat(ctx, xc, y, 3.5 * Math.max(1, k * 0.8), { isi: c.latar, tebal: 1.5 });
-                }
+            // Titik balik: garis putus melintang pita
+            if (j.balik && tt >= j.tb) {
+                const xb = s.x(posisi(j.m, j.tb));
+                garis(ctx, xb, atasPita, xb, atasPita + j.tinggiPita, { tebal: 2, putus: [4, 3] });
             }
+
+            // Cap yang waktunya sudah lewat. Jarak antarcap ditulis kalau celahnya cukup lebar.
+            const cap = titikCap(j.m, lama, selang).filter((p) => p.t <= tt + 1e-9);
+            const barisCap = (t: number) => (j.balik && t > j.tb + 1e-9 ? 1 : 0);
+            const yCap = (t: number) => atasPita + barisCap(t) * TINGGI_BARIS_PITA + 10;
+            for (let i = 1; i < cap.length; i++) {
+                const p0 = cap[i - 1];
+                const p1 = cap[i];
+                if (barisCap(p0.t) !== barisCap(p1.t)) continue;
+                const x0 = s.x(p0.s);
+                const x1 = s.x(p1.s);
+                if (Math.abs(x1 - x0) < 34) continue;
+                label(ctx, `${angka(Math.abs(p1.s - p0.s), 2)} m`, (x0 + x1) / 2, yCap(p1.t) + 11, {
+                    rata: 'center', ukuran: 10, tebal: 600,
+                });
+            }
+            for (const p of cap) bulat(ctx, s.x(p.s), yCap(p.t), 4, { isi: c.gelap, tebal: 1 });
 
             // Mobil: kotak + roda, menghadap ke arah kecepatan
             const x = s.x(posisi(j.m, tt));
@@ -367,6 +430,51 @@ export default function GerakLurus() {
         label(ctx, `luas = Δs = ${angka(luas, 1)} m`, s.kiri + 8, s.atas + 10, { ukuran: 12, latar: c.lime });
     };
 
+    /**
+     * Potongan pita: pita ketik dipotong tiap selang lalu dijajarkan berdiri.
+     * Tinggi tiap potongan = jarak antarcap. GLB: sama tinggi. GLBB: bertangga.
+     * Hanya selang yang sudah selesai yang digambar, seperti pita yang sudah keluar dari pengetik.
+     */
+    const jarak1 = useMemo(() => jarakAntarcap(mobil1, lama, selang), [mobil1, lama, selang]);
+    const jarak2 = useMemo(() => jarakAntarcap(mobil2, lama, selang), [mobil2, lama, selang]);
+
+    const gambarPita = (ctx: Ctx, w: number, h: number) => {
+        const c = warnaSim();
+        const tt = tRef.current;
+        const semua = banding ? [...jarak1, ...jarak2] : jarak1;
+        const atas = Math.max(0, ...semua);
+        const bawah = Math.min(0, ...semua);
+        const ruang = Math.max(atas - bawah, 1) * 0.12;
+        const o: OpsiGrafik = {
+            seri: [], labelX: 't (s)', labelY: 'Δs (m)',
+            xMin: 0, xMaks: lama, yMin: bawah < 0 ? bawah - ruang : 0, yMaks: atas + ruang + (atas > 0 ? 0 : 1),
+        };
+        const s = buatSkala({
+            w, h, xMin: 0, xMaks: lama, yMin: o.yMin as number, yMaks: o.yMaks as number,
+            pad: { kiri: 46, kanan: 14, atas: 14, bawah: 30 },
+        });
+        gambarGrafik(ctx, w, h, o);
+
+        const daftar = banding ? [{ d: jarak1, isi: c.lime }, { d: jarak2, isi: c.biru }] : [{ d: jarak1, isi: c.lime }];
+        const lebarSelang = s.x(selang) - s.x(0);
+        const lebarBatang = (lebarSelang - 4) / daftar.length;
+        const y0 = s.y(0);
+        daftar.forEach(({ d, isi }, urut) => {
+            d.forEach((ds, i) => {
+                if ((i + 1) * selang > tt + 1e-9) return;
+                const x = s.x(i * selang) + 2 + urut * lebarBatang;
+                const y = s.y(ds);
+                kotak(ctx, x, Math.min(y, y0), lebarBatang, Math.abs(y - y0), { isi, tebal: 2 });
+                // Cap di ujung potongan
+                bulat(ctx, x + lebarBatang / 2, y, 3, { isi: c.gelap, tebal: 1 });
+                if (lebarBatang >= 26 && Math.abs(y - y0) >= 4) {
+                    label(ctx, angka(ds, 2), x + lebarBatang / 2, ds >= 0 ? y - 9 : y + 9, { rata: 'center', ukuran: 10, tebal: 600 });
+                }
+            });
+        });
+        garis(ctx, s.kiri, y0, s.kanan, y0, { tebal: 2 });
+    };
+
     /* ----- Rumus dengan angka saat ini ----- */
 
     const S0 = msub(mi('s'), mn(0));
@@ -402,27 +510,38 @@ export default function GerakLurus() {
 
     /* ----- Ringkasan untuk pembaca layar ----- */
 
-    const deskripsi = status === 'selesai'
+    const selisihCap = a * selang * selang; // perubahan jarak antarcap tiap selang
+    const teksPita = a === 0
+        ? `Di pita ketik, jarak antarcap tetap ${angka(Math.abs(jarak1[0] ?? 0), 2)} meter.`
+        : `Di pita ketik, jarak antarcap ${selisihCap > 0 ? 'bertambah' : 'berkurang'} ${angka(Math.abs(selisihCap), 2)} meter tiap selang ${angka(selang, 1)} sekon.`;
+
+    const deskripsi = (status === 'selesai'
         ? `Mobil selesai bergerak ${lama} sekon. Perpindahan ${angka(dsKini, 1)} meter, kecepatan akhir ${angka(vKini, 1)} meter per sekon.`
         : status === 'jalan'
             ? `Mobil sedang bergerak. Waktu ${angka(t, 1)} sekon, posisi ${angka(sKini, 1)} meter, kecepatan ${angka(vKini, 1)} meter per sekon, percepatan ${angka(a, 1)} meter per sekon kuadrat.`
-            : `Mobil siap di posisi ${angka(s0, 0)} meter dengan kecepatan awal ${angka(v0, 0)} meter per sekon dan percepatan ${angka(a, 1)} meter per sekon kuadrat.${banding ? ' Ada mobil pembanding di lajur kedua.' : ''}`;
+            : `Mobil siap di posisi ${angka(s0, 0)} meter dengan kecepatan awal ${angka(v0, 0)} meter per sekon dan percepatan ${angka(a, 1)} meter per sekon kuadrat.${banding ? ' Ada mobil pembanding di lajur kedua.' : ''}`) + ` ${teksPita}`;
 
     const deskripsiGrafik = grafik === 's'
         ? `Grafik posisi terhadap waktu. Saat ini t ${angka(t, 2)} sekon, posisi ${angka(sKini, 1)} meter.`
         : grafik === 'v'
             ? `Grafik kecepatan terhadap waktu dengan luas di bawah kurva diarsir. Saat ini kecepatan ${angka(vKini, 1)} meter per sekon, luas sama dengan perpindahan ${angka(dsKini, 1)} meter.`
-            : `Grafik percepatan terhadap waktu. Percepatan tetap ${angka(a, 1)} meter per sekon kuadrat.`;
+            : grafik === 'a'
+                ? `Grafik percepatan terhadap waktu. Percepatan tetap ${angka(a, 1)} meter per sekon kuadrat.`
+                : `Potongan pita ketik dijajarkan berdiri, satu potongan tiap ${angka(selang, 1)} sekon. Tinggi potongan sama dengan jarak antarcap: ${jarak1.filter((_, i) => (i + 1) * selang <= t + 1e-9).map((d) => angka(d, 2)).join(', ') || 'belum ada'} meter.`;
 
     const catatanGrafik = grafik === 's'
         ? (a === 0 ? 'GLB: grafik s–t berupa garis lurus miring.' : 'GLBB: grafik s–t melengkung (parabola).')
         : grafik === 'v'
             ? 'Luas arsiran lime sampai waktu sekarang sama dengan perpindahan. Luas di bawah sumbu (krem) berarti mobil bergerak mundur.'
-            : 'Percepatan tetap, jadi grafik a–t berupa garis mendatar.';
+            : grafik === 'a'
+                ? 'Percepatan tetap, jadi grafik a–t berupa garis mendatar.'
+                : (a === 0
+                    ? 'GLB: semua potongan pita sama tinggi, karena jarak yang ditempuh tiap selang sama.'
+                    : 'GLBB: potongan pita membentuk tangga. Tiap potongan berbeda a·Δt² dari potongan sebelumnya, jadi puncaknya membentuk garis lurus seperti grafik v–t. Potongan di bawah sumbu berarti mobil bergerak mundur.');
 
     return (
         <SimShell
-            panggung={<Panggung gambar={gambar} deskripsi={deskripsi} rasio={banding ? 16 / 9 : 16 / 6} tinggiMin={banding ? 270 : 200} />}
+            panggung={<Panggung gambar={gambar} deskripsi={deskripsi} rasio={banding ? 16 / 11 : 16 / 8} tinggiMin={banding ? 360 : 250} />}
             kendaliPutar={
                 <PlayBar
                     loop={loop}
@@ -450,6 +569,12 @@ export default function GerakLurus() {
                     />
                     <Slider label="Posisi awal" simbol="s₀" nilai={s0} min={0} maks={20} satuan="m" onUbah={setS0} />
                     <Slider label="Lama gerak" simbol="t" nilai={lama} min={2} maks={10} satuan="s" onUbah={setLama} />
+                    <Pilihan
+                        label="Selang cap pita ketik"
+                        nilai={selang}
+                        pilihan={[{ nilai: 1, label: '1 s' }, { nilai: 0.5, label: '0,5 s' }]}
+                        onUbah={setSelang}
+                    />
                     <Sakelar
                         label="Mobil pembanding"
                         aktif={banding}
@@ -480,17 +605,20 @@ export default function GerakLurus() {
                                 { nilai: 's', label: 's–t' },
                                 { nilai: 'v', label: 'v–t' },
                                 { nilai: 'a', label: 'a–t' },
+                                { nilai: 'pita', label: 'Potongan pita' },
                             ]}
                             onUbah={setGrafik}
                         />
                     </div>
                     {grafik === 'v' ? (
-                        <Panggung gambar={gambarVT} deskripsi={deskripsiGrafik} rasio={1.9} tinggiMin={190} />
+                        <Panggung gambar={gambarVT} deskripsi={deskripsiGrafik} rasio={1.4} tinggiMin={220} />
+                    ) : grafik === 'pita' ? (
+                        <Panggung gambar={gambarPita} deskripsi={deskripsiGrafik} rasio={1.4} tinggiMin={220} />
                     ) : (
                         <GrafikHidup
                             ambil={() => opsiGrafik(grafik)}
                             deskripsi={deskripsiGrafik}
-                            rasio={1.9}
+                            rasio={1.4}
                             keterangan={banding ? [{ nama: 'Mobil 1' }, { nama: 'Mobil 2', warna: warnaSim().biru }] : undefined}
                         />
                     )}

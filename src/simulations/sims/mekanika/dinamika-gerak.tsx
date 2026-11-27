@@ -521,7 +521,7 @@ export default function DinamikaGerak() {
                     </div>
                     <GrafikHidup
                         ambil={grafik === 'v' ? opsiV : opsiF}
-                        rasio={1.9}
+                        rasio={1.4}
                         deskripsi={deskripsiGrafik}
                         keterangan={grafik === 'f' ? [{ nama: 'Kurva teori', warna: warnaSim().redup, putus: true }] : undefined}
                     />

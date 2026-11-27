@@ -6,10 +6,16 @@
    folder ./sims/<bidang>/<slug>.tsx
 
    sims/
+   ├── pengukuran/                       (belum ada bab materinya)
+   │   ├── jangka-sorong.tsx
+   │   ├── mikrometer-sekrup.tsx
+   │   └── neraca-tiga-lengan.tsx
    ├── mekanika/
    │   ├── gerak-lurus.tsx               (Bab 1-2)
    │   ├── gerak-parabola.tsx            (Bab 1-3)  ← contoh acuan
-   │   └── dinamika-gerak.tsx            (Bab 1-6, 1-7)
+   │   ├── dinamika-gerak.tsx            (Bab 1-6, 1-7)
+   │   ├── tekanan-hidrostatis.tsx       (Bab 1-12)
+   │   └── hukum-archimedes.tsx          (Bab 1-12)
    ├── kalor/
    │   ├── pemanasan-es.tsx              (Bab 3-2)
    │   ├── asas-black.tsx                (Bab 3-2)
@@ -34,7 +40,7 @@
 
    Keterangan tiap blok:
    - slug       : alamat simulasi (#/lab/<slug>) dan nama file gambarnya
-   - chapterIds : bab materi yang menampilkan kartu "Coba simulasinya"
+   - chapterIds : bab materi yang menampilkan kartu "Coba simulasinya" (boleh kosong: [])
    - siap       : false = kartu bertanda "Segera hadir" dan belum bisa dibuka
 
    Simulasi dari situs lain (PhET) ada di src/data/simulations.ts
@@ -42,15 +48,16 @@
 
 import { ComponentType, lazy, LazyExoticComponent } from 'react';
 import {
-    IconAtom, IconBolt, IconFlame, IconRocket, IconSun,
+    IconAtom, IconBolt, IconFlame, IconRocket, IconRuler2, IconSun,
 } from '@tabler/icons-react';
 
-export type Bidang = 'mekanika' | 'kalor' | 'listrik-magnet' | 'fisika-atom' | 'fisika-modern';
+export type Bidang = 'pengukuran' | 'mekanika' | 'kalor' | 'listrik-magnet' | 'fisika-atom' | 'fisika-modern';
 
 type Ikon = ComponentType<{ size?: number | string; stroke?: number | string; className?: string }>;
 
 /** materialId menunjuk ke materi fisika di src/data/physics-materials.ts */
 export const BIDANG: Record<Bidang, { label: string; materialId: number; Ikon: Ikon }> = {
+    'pengukuran': { label: 'Pengukuran', materialId: 1, Ikon: IconRuler2 },
     'mekanika': { label: 'Mekanika', materialId: 1, Ikon: IconRocket },
     'kalor': { label: 'Kalor', materialId: 3, Ikon: IconFlame },
     'listrik-magnet': { label: 'Listrik & Magnet', materialId: 2, Ikon: IconBolt },
@@ -58,7 +65,7 @@ export const BIDANG: Record<Bidang, { label: string; materialId: number; Ikon: I
     'fisika-modern': { label: 'Fisika Modern', materialId: 4, Ikon: IconSun },
 };
 
-export const URUTAN_BIDANG: Bidang[] = ['mekanika', 'kalor', 'listrik-magnet', 'fisika-atom', 'fisika-modern'];
+export const URUTAN_BIDANG: Bidang[] = ['pengukuran', 'mekanika', 'kalor', 'listrik-magnet', 'fisika-atom', 'fisika-modern'];
 
 export interface LabSim {
     slug: string;
@@ -72,6 +79,35 @@ export interface LabSim {
 
 // ====== MULAI DAFTAR SIMULASI - EDIT DIBAWAH INI ======
 export const labSims: LabSim[] = [
+    // ---------- Pengukuran ----------
+    {
+        slug: 'jangka-sorong',
+        judul: 'Jangka Sorong',
+        deskripsi: 'Geser rahang dan baca skala utama serta skala noniusnya. Latihan bebas, lalu ukur kelereng, baut, dan koin dan periksa hasil bacaanmu.',
+        bidang: 'pengukuran',
+        chapterIds: [],
+        siap: true,
+        komponen: lazy(() => import('./sims/pengukuran/jangka-sorong')),
+    },
+    {
+        slug: 'mikrometer-sekrup',
+        judul: 'Mikrometer Sekrup',
+        deskripsi: 'Putar selubung dan lihat poros maju 0,5 mm tiap putaran. Latihan bebas, lalu ukur kawat, kertas, dan paku sampai ketelitian 0,01 mm.',
+        bidang: 'pengukuran',
+        chapterIds: [],
+        siap: true,
+        komponen: lazy(() => import('./sims/pengukuran/mikrometer-sekrup')),
+    },
+    {
+        slug: 'neraca-tiga-lengan',
+        judul: 'Neraca Tiga Lengan',
+        deskripsi: 'Taruh benda di piring, lalu geser anting di ketiga lengan sampai jarum menunjuk nol. Jumlahkan bacaannya untuk mendapat massa benda.',
+        bidang: 'pengukuran',
+        chapterIds: [],
+        siap: true,
+        komponen: lazy(() => import('./sims/pengukuran/neraca-tiga-lengan')),
+    },
+
     // ---------- Mekanika ----------
     {
         slug: 'gerak-lurus',
@@ -99,6 +135,24 @@ export const labSims: LabSim[] = [
         chapterIds: ['1-6', '1-7'],
         siap: true,
         komponen: lazy(() => import('./sims/mekanika/dinamika-gerak')),
+    },
+    {
+        slug: 'tekanan-hidrostatis',
+        judul: 'Tekanan Hidrostatis',
+        deskripsi: 'Isi bak dengan zat cair, lalu seret sensor tekanan ke berbagai titik. Cari tahu apa yang mengubah tekanan: kedalaman, jenis zat cair, atau posisi mendatar.',
+        bidang: 'mekanika',
+        chapterIds: ['1-12'],
+        siap: true,
+        komponen: lazy(() => import('./sims/mekanika/tekanan-hidrostatis')),
+    },
+    {
+        slug: 'hukum-archimedes',
+        judul: 'Hukum Archimedes',
+        deskripsi: 'Celupkan balok yang digantung pada neraca pegas ke gelas ukur atau bejana luapan. Bandingkan volume zat cair yang naik atau tumpah dengan volume balok yang tercelup.',
+        bidang: 'mekanika',
+        chapterIds: ['1-12'],
+        siap: true,
+        komponen: lazy(() => import('./sims/mekanika/hukum-archimedes')),
     },
 
     // ---------- Kalor ----------

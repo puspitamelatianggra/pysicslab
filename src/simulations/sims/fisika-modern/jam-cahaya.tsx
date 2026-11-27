@@ -307,7 +307,7 @@ export default function JamCahaya() {
                 <Panel judul="Grafik γ terhadap v/c" ikon={<IconChartDots size={18} stroke={2.5} aria-hidden="true" />}>
                     <GrafikHidup
                         ambil={ambilGrafik}
-                        rasio={1.7}
+                        rasio={1.4}
                         deskripsi={`Grafik faktor gamma terhadap v per c. Gamma hampir 1 sampai sekitar 0,5 lalu melonjak. Sekarang v per c ${angka(beta, 2)}, gamma ${angka(g, 3)}.`}
                     />
                     <p className="text-xs text-muted mt-2">

@@ -43,3 +43,11 @@ export function angkaIlmiah(nilai: number, desimal = 2): string {
 export const rad = (derajat: number) => (derajat * Math.PI) / 180;
 export const derajat = (radian: number) => (radian * 180) / Math.PI;
 export const jepit = (nilai: number, min: number, maks: number) => Math.min(maks, Math.max(min, nilai));
+
+// Membaca angka yang diketik siswa. Koma atau titik sama-sama dianggap tanda desimal: "12,35" dan "12.35" → 12.35.
+// Mengembalikan null kalau teksnya bukan angka.
+export function uraiAngka(teks: string): number | null {
+    const bersih = teks.trim().replace(/\s+/g, '').replace(',', '.');
+    if (!/^-?(\d+(\.\d*)?|\.\d+)$/.test(bersih)) return null;
+    return Number(bersih);
+}

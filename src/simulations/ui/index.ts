@@ -12,3 +12,5 @@ export type { Besaran, Percobaan } from './SelidikiHubungan';
 export { default as Tantangan, useTantangan } from './Tantangan';
 export type { ButirTantangan } from './Tantangan';
 export { Panel, Slider, Pilihan, Sakelar, Tombol, Bacaan, BarisBacaan } from './Kendali';
+export { default as PeriksaBacaan } from './PeriksaBacaan';
+export type { UmpanBalik } from './PeriksaBacaan';
