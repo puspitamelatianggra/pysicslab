@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Atom, Mail, Lock, User, School, Loader2 } from 'lucide-react';
+import { Zap, Mail, Lock, User, School, Loader2 } from 'lucide-react';
 import { loginStudent, registerStudent, isSupabaseConfigured } from '../utils/supabaseStorage';
 
 export default function Login() {
@@ -114,8 +114,8 @@ export default function Login() {
             >
                 {/* Logo */}
                 <div className="text-center mb-8">
-                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent shadow-shadow mb-4 -rotate-6">
-                        <Atom size={32} className="text-foreground" strokeWidth={3} />
+                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-main shadow-shadow mb-4 -rotate-6">
+                        <Zap size={32} className="text-foreground" strokeWidth={3} />
                     </div>
                     <h1 className="text-3xl font-bold text-foreground mb-2">
                         Fermions+
