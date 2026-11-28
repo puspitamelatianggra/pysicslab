@@ -21,7 +21,7 @@ export default function Login() {
                 <motion.div
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="bg-secondary-background border-2 border-border rounded-base p-8 max-w-lg w-full text-center shadow-shadow"
+                    className="bg-secondary-background rounded-base p-8 max-w-lg w-full text-center shadow-shadow"
                 >
                     <div className="text-6xl mb-4">⚠️</div>
                     <h2 className="text-2xl font-bold text-foreground mb-4">
@@ -30,13 +30,13 @@ export default function Login() {
                     <p className="text-muted mb-6">
                         Website ini memerlukan koneksi ke Supabase untuk fitur login dan leaderboard.
                         Silakan hubungi admin untuk setup, atau ikuti panduan di file{' '}
-                        <code className="bg-background px-2 py-1 rounded border-2 border-border text-foreground font-mono text-sm">
+                        <code className="bg-background px-2 py-1 rounded text-foreground font-mono text-sm">
                             src/lib/supabase.ts
                         </code>
                     </p>
                     <button
                         onClick={() => navigate('/')}
-                        className="px-6 py-3 rounded-base bg-accent text-foreground font-bold border-2 border-border shadow-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-shadow-sm transition-all"
+                        className="px-6 py-3 rounded-base bg-accent text-foreground font-bold shadow-shadow hover:-translate-y-1 hover:shadow-shadow-lg transition-all"
                     >
                         Kembali ke Beranda
                     </button>
@@ -114,7 +114,7 @@ export default function Login() {
             >
                 {/* Logo */}
                 <div className="text-center mb-8">
-                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-base bg-main border-2 border-border shadow-shadow mb-4">
+                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent shadow-shadow mb-4 -rotate-6">
                         <Atom size={32} className="text-foreground" strokeWidth={3} />
                     </div>
                     <h1 className="text-3xl font-bold text-foreground mb-2">
@@ -126,7 +126,7 @@ export default function Login() {
                 </div>
 
                 {/* Form Card */}
-                <div className="bg-secondary-background border-2 border-border rounded-base p-8 shadow-shadow">
+                <div className="bg-secondary-background rounded-[28px] p-8 shadow-shadow-lg">
                     <form onSubmit={handleSubmit} className="space-y-4">
                         {/* Name (hanya muncul saat register) */}
                         {!isLogin && (
@@ -135,13 +135,13 @@ export default function Login() {
                                     Nama Lengkap
                                 </label>
                                 <div className="relative">
-                                    <User size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" strokeWidth={3} />
+                                    <User size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" strokeWidth={3} />
                                     <input
                                         type="text"
                                         value={name}
                                         onChange={(e) => setName(e.target.value)}
                                         placeholder="Contoh: Budi Santoso"
-                                        className="w-full pl-10 pr-4 py-3 rounded-base bg-background border-2 border-border text-foreground placeholder-muted focus:shadow-shadow-sm focus:outline-none transition-colors"
+                                        className="isian w-full pl-11 pr-5 py-3 placeholder-muted transition-colors"
                                         required
                                     />
                                 </div>
@@ -155,13 +155,13 @@ export default function Login() {
                                     Kelas (Opsional)
                                 </label>
                                 <div className="relative">
-                                    <School size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" strokeWidth={3} />
+                                    <School size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" strokeWidth={3} />
                                     <input
                                         type="text"
                                         value={className}
                                         onChange={(e) => setClassName(e.target.value)}
                                         placeholder="Contoh: X IPA 1"
-                                        className="w-full pl-10 pr-4 py-3 rounded-base bg-background border-2 border-border text-foreground placeholder-muted focus:shadow-shadow-sm focus:outline-none transition-colors"
+                                        className="isian w-full pl-11 pr-5 py-3 placeholder-muted transition-colors"
                                     />
                                 </div>
                             </div>
@@ -173,13 +173,13 @@ export default function Login() {
                                 Email
                             </label>
                             <div className="relative">
-                                <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" strokeWidth={3} />
+                                <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" strokeWidth={3} />
                                 <input
                                     type="email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     placeholder="nama@email.com"
-                                    className="w-full pl-10 pr-4 py-3 rounded-base bg-background border-2 border-border text-foreground placeholder-muted focus:shadow-shadow-sm focus:outline-none transition-colors"
+                                    className="isian w-full pl-11 pr-5 py-3 placeholder-muted transition-colors"
                                     required
                                 />
                             </div>
@@ -191,13 +191,13 @@ export default function Login() {
                                 Password
                             </label>
                             <div className="relative">
-                                <Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" strokeWidth={3} />
+                                <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" strokeWidth={3} />
                                 <input
                                     type="password"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     placeholder="Minimal 6 karakter"
-                                    className="w-full pl-10 pr-4 py-3 rounded-base bg-background border-2 border-border text-foreground placeholder-muted focus:shadow-shadow-sm focus:outline-none transition-colors"
+                                    className="isian w-full pl-11 pr-5 py-3 placeholder-muted transition-colors"
                                     required
                                     minLength={6}
                                 />
@@ -209,7 +209,7 @@ export default function Login() {
                             <motion.div
                                 initial={{ opacity: 0, y: -10 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="p-3 rounded-base bg-red-100 border-2 border-red-500 text-red-700 text-sm font-semibold"
+                                className="px-4 py-3 rounded-[20px] bg-accent text-foreground text-sm font-bold -rotate-1 shadow-shadow-sm"
                             >
                                 {error}
                             </motion.div>
@@ -219,7 +219,7 @@ export default function Login() {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full py-3 rounded-base bg-accent text-foreground font-bold border-2 border-border shadow-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                            className="w-full py-3.5 rounded-full bg-accent text-foreground font-bold shadow-shadow hover:-translate-y-1 hover:shadow-shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                         >
                             {loading ? (
                                 <>

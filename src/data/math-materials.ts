@@ -132,7 +132,7 @@ export const mathElements: ElemenMatematika[] = [
         title: "Barisan, Deret, dan Bunga",
         description: "Kelas XI · Barisan dan deret aritmetika dan geometri, pertumbuhan, bunga majemuk, dan anuitas.",
         icon: "📈",
-        color: "bg-main",
+        color: "bg-mustard",
         chapters: [
           barisanDeretAritmetika,
           barisanDeretGeometri,
@@ -150,7 +150,7 @@ export const mathElements: ElemenMatematika[] = [
         title: "Persamaan dan Pertidaksamaan Linear",
         description: "Kelas X · SPLDV, sistem pertidaksamaan linear dua variabel, dan nilai optimum.",
         icon: "⚖️",
-        color: "bg-main",
+        color: "bg-mint",
         chapters: [
           pengertianPersamaanLinear,
           sistemPertidaksamaanLinear,
@@ -161,7 +161,7 @@ export const mathElements: ElemenMatematika[] = [
         title: "Persamaan dan Fungsi Kuadrat",
         description: "Kelas X · Akar persamaan kuadrat (termasuk akar imajiner), grafik parabola, dan nilai optimum.",
         icon: "🏀",
-        color: "bg-main",
+        color: "bg-accent",
         chapters: [
           bentukUmumPersamaanKuadrat,
           fungsiKuadrat,
@@ -172,7 +172,7 @@ export const mathElements: ElemenMatematika[] = [
         title: "Fungsi",
         description: "Kelas X–XI · Fungsi eksponensial, komposisi dan invers fungsi, transformasi, dan pemodelan.",
         icon: "🔗",
-        color: "bg-main",
+        color: "bg-cobalt-soft",
         chapters: [
           fungsiEksponensial,
           komposisiInvers,
@@ -190,7 +190,7 @@ export const mathElements: ElemenMatematika[] = [
         title: "Trigonometri",
         description: "Kelas X · Sinus, kosinus, tangen, sudut istimewa, sudut elevasi dan depresi.",
         icon: "📐",
-        color: "bg-main",
+        color: "bg-accent-soft",
         chapters: [
           perbandinganTrigonometri,
           penerapanTrigonometri,
@@ -218,7 +218,7 @@ export const mathElements: ElemenMatematika[] = [
         title: "Statistika",
         description: "Kelas X–XII · Diagram data, ukuran pemusatan, kuartil, box plot, diagram pencar, dan regresi.",
         icon: "📊",
-        color: "bg-main",
+        color: "bg-mustard",
         chapters: [
           penyajianDataPemusatan,
           ukuranLetakPenyebaran,
@@ -230,7 +230,7 @@ export const mathElements: ElemenMatematika[] = [
         title: "Peluang",
         description: "Kelas XI–XII · Permutasi, kombinasi, kejadian majemuk, saling bebas, dan peluang bersyarat.",
         icon: "🎲",
-        color: "bg-main",
+        color: "bg-mint",
         chapters: [
           kaidahPencacahan,
           peluangKejadian,
@@ -251,7 +251,7 @@ export const mathLanjutElements: ElemenMatematika[] = [
         title: "Matriks",
         description: "Kelas XI · Ordo, transpose, operasi matriks, determinan, invers, dan aturan Cramer.",
         icon: "🧮",
-        color: "bg-main",
+        color: "bg-accent",
         chapters: [
           matriksOperasi,
           determinanInvers,
@@ -268,7 +268,7 @@ export const mathLanjutElements: ElemenMatematika[] = [
         title: "Vektor",
         description: "Kelas XI–XII · Komponen, operasi vektor, titik pembagi, perkalian skalar, proyeksi, dan pembuktian geometri.",
         icon: "➡️",
-        color: "bg-main",
+        color: "bg-cobalt-soft",
         chapters: [
           vektorOperasi,
           perkalianSkalarProyeksi,
@@ -279,7 +279,7 @@ export const mathLanjutElements: ElemenMatematika[] = [
         title: "Transformasi Geometri",
         description: "Kelas XI–XII · Translasi, refleksi, rotasi, dilatasi, dan komposisinya dengan matriks.",
         icon: "🔄",
-        color: "bg-main",
+        color: "bg-accent-soft",
         chapters: [
           translasiRefleksi,
           rotasiDilatasiKomposisi,

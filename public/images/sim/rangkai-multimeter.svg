@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Rangkaian baterai, sakelar, dan lampu yang menyala digambar dengan simbol, diukur dengan multimeter analog berjarum">
+  <rect width="320" height="200" fill="#FFFFFF"/>
+  <!-- rangkaian bersimbol -->
+  <g fill="none" stroke="#1A1A1A" stroke-width="2.5">
+    <path d="M26,40 H62 M98,40 H140 V160 H104 M76,160 H26 V112 M26,88 V40"/>
+    <path d="M14,88 H38" stroke-width="2.5"/>
+    <path d="M19,112 H33" stroke-width="5"/>
+    <path d="M76,160 L100,148"/>
+  </g>
+  <circle cx="76" cy="160" r="3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+  <circle cx="104" cy="160" r="3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+  <text x="42" y="84" font-family="Space Grotesk, Arial, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A">+</text>
+  <g stroke="#1A1A1A" stroke-width="2">
+    <path d="M80,18 V12 M80,62 V68 M58,40 H52 M102,40 H108 M64,24 L60,20 M96,24 L100,20 M64,56 L60,60 M96,56 L100,60"/>
+  </g>
+  <circle cx="80" cy="40" r="17" fill="#C5FA00" stroke="#1A1A1A" stroke-width="2.5"/>
+  <path d="M68,28 L92,52 M92,28 L68,52" stroke="#1A1A1A" stroke-width="2"/>
+  <!-- multimeter analog -->
+  <rect x="170" y="14" width="138" height="172" fill="#DDD8CF" stroke="#1A1A1A" stroke-width="2.5"/>
+  <rect x="180" y="24" width="118" height="78" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+  <path d="M199,64 A62,62 0 0 1 279,64" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+  <path d="M206,72 A52,52 0 0 1 272,72" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+  <g stroke="#1A1A1A" stroke-width="1.2">
+    <path d="M206,72 L202,67 M219,61 L216,56 M239,56 L239,50 M259,61 L262,56 M272,72 L276,67"/>
+  </g>
+  <path d="M239,96 L262,50" stroke="#1A1A1A" stroke-width="2"/>
+  <circle cx="239" cy="96" r="5" fill="#1A1A1A"/>
+  <circle cx="239" cy="140" r="20" fill="#FFF7ED" stroke="#1A1A1A" stroke-width="2.5"/>
+  <path d="M231,148 L253,130" stroke="#1A1A1A" stroke-width="5"/>
+  <circle cx="290" cy="130" r="6" fill="#FF6B00" stroke="#1A1A1A" stroke-width="2"/>
+  <circle cx="290" cy="158" r="6" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="2"/>
+  <!-- kabel probe -->
+  <path d="M290,130 Q230,210 140,100" fill="none" stroke="#FF6B00" stroke-width="3"/>
+  <path d="M290,158 Q200,215 140,150" fill="none" stroke="#1A1A1A" stroke-width="3"/>
+  <circle cx="140" cy="100" r="6" fill="#FF6B00" stroke="#1A1A1A" stroke-width="2"/>
+  <circle cx="140" cy="150" r="6" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="2"/>
+</svg>

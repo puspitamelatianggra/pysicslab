@@ -70,40 +70,58 @@ The Lab's own simulations. Each one exists so a student can find **how quantitie
 - Import only from the two barrels: `../../engine` (loop, canvas drawing helpers, number formatting, colors) and `../../ui` (`SimShell`, `Panggung`, `PlayBar`, `Slider`, `Pilihan`, `Sakelar`, `Bacaan`, `GrafikHidup`, `RumusHidup`, `SelidikiHubungan`, `Tantangan`). Don't hand-roll controls or layout in a simulation file.
 - State pattern: slider values in `useState`; anything that changes every step in `useRef`, advanced inside `useSimLoop`'s fixed-`DT` callback; the `gambar` function passed to `<Panggung>` runs every frame and must read time from the ref (not from render state, which only refreshes about 12 times a second through `loop.denyut`).
 - Physics lives in plain exported functions above the component so it can be checked against known answers. Use closed-form results where they exist, and `g = 10 m/s²`.
-- Stage look: white stage, flat fills (lime, orange, cream, `--sim-biru` for cold/negative), dark 2–2.5px outlines, no gradients, glows, soft shadows, or emoji. The grid is a ruler with numbered axes, never decoration. Orange is never a text color on the stage either: use `label(..., { latar })` to put a lime/orange block behind dark text.
+- Stage look: white stage, flat fills (lime, coral, ice gray, `--sim-biru` cobalt for cold/negative), dark 2–2.5px outlines, no gradients, glows, soft shadows, or emoji. The grid is a ruler with numbered axes, never decoration. Coral is never a text color on the stage either: use `label(..., { latar })` to put a lime/coral block behind dark text. (`warnaSim()` keys are still named `lime`/`oranye`/`krem`; they now hold lime/coral/ice gray.)
 - Numbers use `angka()` / `angkaTetap()` (Indonesian decimal comma). Icons come from `@tabler/icons-react`.
 - Simulations do not give XP and store nothing.
 
 ## Styling
 
-The site uses a neo-brutalist look that follows the token system of [neobrutalism.dev/styling](https://www.neobrutalism.dev/styling). The token names are identical, so components copied from neobrutalism.dev work without changes. Color values live in `:root` in [src/index.css](src/index.css) and are mapped to Tailwind classes through `@theme inline`:
+The site uses a playful **sticker-collage** look: a cool ice-gray canvas, flat high-saturation color blocks, large rounded corners, soft layered shadows, slight tilts, and springy hover. Token names are kept from the earlier neobrutalism.dev setup (`main`, `accent`, `background`, …) so existing classes keep working; only the values changed. Color values live in `:root` in [src/index.css](src/index.css) and are mapped to Tailwind classes through `@theme inline`:
 
 | Token / class | Value | Use |
 |---|---|---|
-| `bg-main` | lime `#C5FA00` | identity color 1: active states, tags, secondary buttons, the homepage feature band, formula boxes |
-| `bg-background` | cream `#FFF7ED` | page background (set on `body`), tinted surfaces inside cards |
-| `bg-secondary-background` | white | cards, navbar, sections |
-| `text-foreground`, `border-border` | `#1A1A1A` | text and borders (also `text-main-foreground`) |
-| `text-muted` | `#475569` | secondary text |
-| `bg-accent` / `bg-accent-soft` | orange `#FF6B00` / `#FFE8D6` | identity color 2: main action buttons (quiz, register, mark complete), the quiz card, the closing homepage CTA band, XP/progress bars, XP chips, chapter section numbers, `.catatan` |
-| `shadow-shadow` / `shadow-shadow-sm` | 4px / 2px hard shadow | |
-| `rounded-base` | 5px | |
+| `bg-background` | ice gray `#EDF1F5` | page background (set on `body`), tinted surfaces inside white cards |
+| `bg-secondary-background` | white | cards, panels, inputs, menus |
+| `text-foreground` | `#111827` | text (also `text-main-foreground`) |
+| `text-muted` | `#4B5563` | secondary text on white/gray/lime/mustard/mint |
+| `bg-main` | lime `#B8F300` | active states, tags, formula boxes, math |
+| `bg-accent` / `bg-accent-soft` | coral `#FF4D2D` / `#FFE1DA` | main action buttons (Masuk, CTA, quiz, mark complete), wrong answers, alerts, streak, physics |
+| `bg-cobalt` / `bg-cobalt-soft` | `#1D5CE5` / `#DCE7FC` | big feature stickers, chapter header, section numbers, table headers, focus ring |
+| `bg-mustard` | `#FCD227` | XP chips, quiz/score stickers, `.catatan` |
+| `bg-berry` | `#6E3572` | gamification band, Sidebar header, XP badge |
+| `bg-mint` | `#38D39F` | correct answers, success messages, "level" stickers |
+| `border-border` | `rgb(17 24 39 / 0.12)` | faint hairline only; stickers normally have no border |
+| `border-border-kuat` | `#6B7280` | input outlines (must stay ≥3:1) |
+| `shadow-shadow-sm` / `shadow-shadow` / `shadow-shadow-lg` | soft layered shadows | resting / card / hover-lifted |
+| `rounded-base` | 24px | cards (big panels use `rounded-[28px]`, small boxes `rounded-[20px]`, buttons/chips/inputs `rounded-full`) |
+
+Text contrast rules:
+- White text on cobalt and berry (`text-white/90` is fine for secondary lines).
+- Dark `text-foreground` on lime, mustard, mint, white and the gray background.
+- Coral: dark text for normal-size text. White on coral (~3.3:1) is allowed **only** for large bold text (24px+, or 19px+ extrabold), as in the hero CTA and the "Streak 7 hari!" sticker.
+- Never use colored text on white/gray except dark foreground. To highlight, put a colored block behind dark (or white, per the rules above) text. Icons on light surfaces use `text-foreground fill-<color>`.
+
+Sticker utilities (in `@layer components` in index.css, so Tailwind utilities still override them):
+- `.stiker`: radius + soft shadow + springy transition. `.stiker-goyang` on a grid tilts its children alternately (−2°, +1.5°, −1°) from `sm` up and straightens/lifts a hovered `a`, `button` or `.bisa-disorot` child. Below 640px there is no tilt.
+- `.stiker-lepas` (homepage hero only): tilt comes from the `--miring` CSS variable; it is full strength from `xl` (absolute collage around the headline) and a quarter of it below `xl` (stickers flow in a grid under the headline). Decorative hero stickers are `aria-hidden`.
+- `.isian`: white pill input with a `border-kuat` outline and a cobalt focus ring. `.pil`: `border-radius: 9999px`. `.bintang`: starburst clip-path.
+- `html, body` have `overflow-x: clip`, so tilted stickers never cause horizontal scroll.
 
 Rules:
-- Use `border-2` for borders.
-- Buttons move on hover with `hover:translate-x-[2px] hover:translate-y-[2px]` and drop one shadow step (`shadow-shadow` → `hover:shadow-shadow-sm`, `shadow-shadow-sm` → `hover:shadow-none`).
-- Lime and orange are both meant to be visible. Full-width bands are fine (the homepage feature band is lime, the closing CTA band is orange), but cards inside them stay `bg-secondary-background`.
-- Physics is paired with orange and math with lime (homepage headline highlights, subject tiles, list bullets).
-- Text on lime or orange is always `text-foreground` (never white, never `text-muted` on orange), and orange is never used for text: white on orange is about 2.9:1 and orange on cream about 2.7:1, both below WCAG AA. To make a word or number stand out, give it an orange or lime block behind dark text. Orange icons use `text-foreground fill-accent` so the dark stroke carries the contrast.
-- Page wrappers (`min-h-screen`) get no background color of their own. They inherit it from `body`, so the page background only has to change in `--background`.
-- Don't reintroduce color names such as `bg-lime` or `text-dark`.
+- Hover = lift, not press: `hover:-translate-y-1 hover:shadow-shadow-lg` (small controls use `-translate-y-0.5`). The default transition easing is a spring (`--default-transition-timing-function`); `prefers-reduced-motion` turns it off.
+- No black outlines, hard offset shadows, or gradients. Colored full-width sections are rounded panels inside the page container, not edge-to-edge bands.
+- Physics is paired with coral and math with lime (homepage headline highlights, subject tiles).
+- Page wrappers (`min-h-screen`) get no background color of their own. They inherit it from `body`.
+- Don't reintroduce color names such as `bg-lime` or `text-dark`, and don't use the default Tailwind palette (`red-500`, `gray-400`…).
+- Recharts and the quiz score ring take hex values directly; keep them in sync with the tokens.
 
 Fonts:
-- `font-display` is the heading font family (Space Grotesk). `h1`–`h6` get it from the base CSS, and other elements opt in with `font-display` (logo, large stat numbers).
-- The body font is Plus Jakarta Sans (`--font-sans`).
-- As on neobrutalism.dev, `font-base` (500) and `font-heading` (700) are font **weights**, not families. `body` uses 500, and `.materi-content` uses 400 so long paragraphs stay light.
-- Don't set fonts inline with `style={{ fontFamily }}`. Both fonts load from Google Fonts in [index.html](index.html). The background color there is set on `body` only, not on `html`, so the background from `index.css` covers the whole page.
+- Everything uses Plus Jakarta Sans (`--font-sans`; `font-display` points to the same family). `h1`–`h6` are 800 with `letter-spacing: -0.03em`; UI labels use 500–600.
+- `font-base` (500) and `font-heading` (800) are font **weights**, not families. `body` uses 500, and `.materi-content` uses 400 so long paragraphs stay light.
+- Don't set fonts inline with `style={{ fontFamily }}`. The font loads from Google Fonts in [index.html](index.html). The background color there is set on `body` only, not on `html`.
 
-`Material.color` holds a flat background class (usually `"bg-main"`), not a gradient.
+`Material.color` holds a flat background class for the chapter icon circle (`"bg-main"`, `"bg-mustard"`, `"bg-mint"`, `"bg-accent"`, `"bg-cobalt-soft"`, `"bg-accent-soft"`), not a gradient.
+
+The chapter SVG illustrations in `public/images/` still use the old lime `#C5FA00` / orange `#FF6B00` / cream `#FFF7ED`; recoloring them is a pending follow-up.
 
 Dark mode is not implemented yet. To add it, add a `.dark { --background: …; … }` block next to `:root`, and keep `.materi-content .gambar` white, because the chapter SVGs use dark strokes and have no background of their own.

@@ -12,7 +12,7 @@ function KelompokMateri({ id, judul, keterangan, daftar }: {
 }) {
   return (
     <section className="mb-12" aria-labelledby={id}>
-      <div className="border-b-2 border-border pb-3 mb-6">
+      <div className="border-b-2 border-background pb-3 mb-6">
         <h2 id={id} className="text-2xl md:text-3xl font-bold text-foreground">
           {judul}
         </h2>
@@ -22,7 +22,7 @@ function KelompokMateri({ id, judul, keterangan, daftar }: {
       {daftar.map((elemen, elemenIndex) => (
         <div key={elemen.nama} className="mb-10">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-4">
-            <span className="px-2 py-0.5 rounded-base bg-main border-2 border-border text-xs font-bold text-foreground">
+            <span className="px-2 py-0.5 rounded-base bg-main text-xs font-bold text-foreground">
               Elemen
             </span>
             <h3 className="text-xl font-bold text-foreground">
@@ -31,7 +31,7 @@ function KelompokMateri({ id, judul, keterangan, daftar }: {
             <p className="w-full text-sm text-muted">{elemen.deskripsi}</p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="stiker-goyang grid md:grid-cols-2 gap-6">
             {elemen.materi.map((material, index) => (
               <motion.div
                 key={material.id}
@@ -40,13 +40,13 @@ function KelompokMateri({ id, judul, keterangan, daftar }: {
                 transition={{ delay: (elemenIndex + index) * 0.05 }}
               >
                 <Link to={`/materials/math/${material.id}`}>
-                  <div className="bg-secondary-background border-2 border-border rounded-base p-6 shadow-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-shadow-sm transition-all h-full">
+                  <div className="bg-secondary-background rounded-base p-6 shadow-shadow hover:-translate-y-1 hover:shadow-shadow-lg transition-all h-full">
                     {/* Icon & Badge */}
                     <div className="flex items-start justify-between mb-4">
-                      <div className={`w-14 h-14 rounded-base ${material.color} border-2 border-border flex items-center justify-center text-2xl shadow-shadow-sm`}>
+                      <div className={`w-14 h-14 rounded-full ${material.color} flex items-center justify-center text-2xl`}>
                         {material.icon}
                       </div>
-                      <span className="px-3 py-1 rounded-base bg-background border-2 border-border text-xs font-bold text-foreground">
+                      <span className="px-3 py-1 rounded-full bg-background text-xs font-bold text-foreground">
                         {material.chapters.length} Bab
                       </span>
                     </div>
@@ -63,7 +63,7 @@ function KelompokMateri({ id, judul, keterangan, daftar }: {
                     <div className="space-y-2 mb-4">
                       {material.chapters.slice(0, 3).map((chapter) => (
                         <div key={chapter.chapterId} className="flex items-center gap-2 text-sm text-muted">
-                          <div className="w-2 h-2 rounded-full bg-main border border-border" />
+                          <div className="w-2 h-2 rounded-full bg-main" />
                           <span className="truncate">{chapter.title}</span>
                         </div>
                       ))}
@@ -75,7 +75,7 @@ function KelompokMateri({ id, judul, keterangan, daftar }: {
                     </div>
 
                     {/* Footer */}
-                    <div className="flex items-center justify-between pt-4 border-t-2 border-border">
+                    <div className="flex items-center justify-between pt-4 border-t-2 border-background">
                       <div className="flex items-center gap-3 text-xs text-muted">
                         <span className="flex items-center gap-1">
                           <Clock size={12} />
@@ -154,7 +154,7 @@ export default function MathMaterials() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
-          className="mt-8 bg-background border-2 border-border rounded-base p-6"
+          className="mt-8 bg-background rounded-base p-6"
         >
           <div className="flex items-start gap-4">
             <div className="text-3xl">💡</div>

@@ -35,7 +35,7 @@ export default function PhysicsMaterials() {
                     </p>
                 </motion.div>
 
-                <div className="grid md:grid-cols-2 gap-6">
+                <div className="stiker-goyang grid md:grid-cols-2 gap-6">
                     {physicsMaterials.map((material, index) => (
                         <motion.div
                             key={material.id}
@@ -44,12 +44,12 @@ export default function PhysicsMaterials() {
                             transition={{ delay: index * 0.1 }}
                         >
                             <Link to={`/materials/physics/${material.id}`}>
-                                <div className="bg-secondary-background border-2 border-border rounded-base p-6 shadow-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-shadow-sm transition-all h-full">
+                                <div className="bg-secondary-background rounded-base p-6 shadow-shadow hover:-translate-y-1 hover:shadow-shadow-lg transition-all h-full">
                                     <div className="flex items-start justify-between mb-4">
-                                        <div className={`w-14 h-14 rounded-base ${material.color} border-2 border-border flex items-center justify-center text-2xl shadow-shadow-sm`}>
+                                        <div className={`w-14 h-14 rounded-full ${material.color} flex items-center justify-center text-2xl`}>
                                             {material.icon}
                                         </div>
-                                        <span className="px-3 py-1 rounded-base bg-background border-2 border-border text-xs font-bold text-foreground">
+                                        <span className="px-3 py-1 rounded-full bg-background text-xs font-bold text-foreground">
                                             {material.chapters.length} Bab
                                         </span>
                                     </div>
@@ -64,7 +64,7 @@ export default function PhysicsMaterials() {
                                     <div className="space-y-2 mb-4">
                                         {material.chapters.slice(0, 3).map((chapter) => (
                                             <div key={chapter.chapterId} className="flex items-center gap-2 text-sm text-muted">
-                                                <div className="w-2 h-2 rounded-full bg-accent border border-border" />
+                                                <div className="w-2 h-2 rounded-full bg-accent" />
                                                 <span className="truncate">{chapter.title}</span>
                                             </div>
                                         ))}
@@ -75,7 +75,7 @@ export default function PhysicsMaterials() {
                                         )}
                                     </div>
 
-                                    <div className="flex items-center justify-between pt-4 border-t-2 border-border">
+                                    <div className="flex items-center justify-between pt-4 border-t-2 border-background">
                                         <div className="flex items-center gap-3 text-xs text-muted">
                                             <span className="flex items-center gap-1">
                                                 <Clock size={12} />

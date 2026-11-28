@@ -92,7 +92,7 @@ export default function Panggung({ gambar, deskripsi, rasio = 16 / 10, tinggiMin
     return (
         <div
             ref={wadahRef}
-            className={`bg-secondary-background border-2 border-border rounded-base overflow-hidden ${className}`}
+            className={`bg-secondary-background rounded-base shadow-shadow-sm overflow-hidden ${className}`}
         >
             <canvas
                 ref={canvasRef}

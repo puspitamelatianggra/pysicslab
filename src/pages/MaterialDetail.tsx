@@ -142,7 +142,7 @@ export default function MaterialDetail() {
                             ref={(el) => { tabRefs.current[index] = el; }}
                             onClick={() => setActiveChapter(index)}
                             aria-current={index === activeChapter ? 'step' : undefined}
-                            className={`flex-shrink-0 px-4 py-2 rounded-base border-2 border-border text-sm font-semibold transition-colors ${index === activeChapter
+                            className={`flex-shrink-0 px-4 py-2 rounded-base text-sm font-semibold transition-colors ${index === activeChapter
                                 ? 'bg-main text-foreground shadow-shadow-sm'
                                 : 'bg-secondary-background text-foreground/70 hover:bg-background hover:text-foreground'
                                 }`}
@@ -160,11 +160,11 @@ export default function MaterialDetail() {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
-                        className="bg-secondary-background border-2 border-border rounded-base p-5 md:p-8 shadow-shadow"
+                        className="bg-secondary-background rounded-[28px] p-5 md:p-8 shadow-shadow"
                     >
                         {/* Chapter Title */}
                         <div className="flex items-center gap-3 mb-6">
-                            <div className={`w-12 h-12 rounded-base ${material.color} border-2 border-border flex items-center justify-center shadow-shadow-sm`}>
+                            <div className={`w-12 h-12 rounded-full ${material.color} flex items-center justify-center`}>
                                 <BookOpen size={24} className="text-foreground" strokeWidth={3} />
                             </div>
                             <div>
@@ -198,7 +198,7 @@ export default function MaterialDetail() {
                             <Link
                                 key={sim.slug}
                                 to={`/lab/${sim.slug}`}
-                                className="flex flex-col sm:flex-row items-stretch mb-6 bg-secondary-background border-2 border-border rounded-base overflow-hidden shadow-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-shadow-sm transition-all"
+                                className="flex flex-col sm:flex-row items-stretch mb-6 bg-secondary-background rounded-base overflow-hidden shadow-shadow hover:-translate-y-1 hover:shadow-shadow-lg transition-all"
                             >
                                 <img
                                     src={gambarSim(sim.slug)}
@@ -206,11 +206,11 @@ export default function MaterialDetail() {
                                     width={320}
                                     height={200}
                                     loading="lazy"
-                                    className="w-full sm:w-52 aspect-[16/10] object-cover border-b-2 sm:border-b-0 sm:border-r-2 border-border"
+                                    className="w-full sm:w-52 aspect-[16/10] object-cover border-b-2 sm:border-b-0 sm:border-r-2 border-background"
                                 />
                                 <div className="p-4 flex-1">
                                     <p className="text-xs font-bold text-foreground mb-1">
-                                        <span className="bg-accent border-2 border-border rounded-base px-2 py-0.5">Coba simulasinya</span>
+                                        <span className="bg-accent rounded-full px-2.5 py-0.5">Coba simulasinya</span>
                                         <span className="ml-2 text-muted font-semibold">{BIDANG[sim.bidang].label}</span>
                                     </p>
                                     <h3 className="text-lg font-bold text-foreground mt-2">{sim.judul}</h3>
@@ -221,7 +221,7 @@ export default function MaterialDetail() {
 
                         {/* Formula Box */}
                         {chapter.formula && (
-                            <div className="bg-main border-2 border-border rounded-base p-6 mb-6 shadow-shadow-sm">
+                            <div className="bg-main rounded-base p-6 mb-6 shadow-shadow-sm">
                                 <div className="flex items-center gap-2 mb-3">
                                     <Calculator size={20} className="text-foreground" strokeWidth={3} />
                                     <h4 className="text-foreground font-bold">
@@ -236,7 +236,7 @@ export default function MaterialDetail() {
 
                         {/* Example Box */}
                         {chapter.example && (
-                            <div className="bg-accent border-2 border-border rounded-base p-6 mb-6 shadow-shadow-sm">
+                            <div className="bg-mustard rounded-base p-6 mb-6 shadow-shadow-sm">
                                 <div className="flex items-center gap-2 mb-3">
                                     <Lightbulb size={20} className="text-foreground" strokeWidth={3} />
                                     <h4 className="text-foreground font-bold">
@@ -251,7 +251,7 @@ export default function MaterialDetail() {
 
                         {/* Video Link */}
                         {chapter.videoUrl && (
-                            <div className="bg-background border-2 border-border rounded-base p-6 mb-6">
+                            <div className="bg-background rounded-base p-6 mb-6">
                                 <div className="flex items-center gap-2 mb-3">
                                     <Play size={20} className="text-foreground" strokeWidth={3} />
                                     <h4 className="text-foreground font-bold">
@@ -271,7 +271,7 @@ export default function MaterialDetail() {
 
                         {/* Complete Button */}
                         {completedChapters.includes(chapter.chapterId) ? (
-                            <div className="flex items-center gap-2 mb-4 p-4 rounded-base bg-background border-2 border-border mt-8">
+                            <div className="flex items-center gap-2 mb-4 p-4 rounded-full bg-mint mt-8">
                                 <CheckCircle size={20} className="text-foreground" strokeWidth={3} />
                                 <span className="text-foreground font-bold">
                                     Bab ini sudah selesai! +10 XP {useSupabase ? '(tersimpan di cloud)' : '(tersimpan lokal)'}
@@ -280,7 +280,7 @@ export default function MaterialDetail() {
                         ) : (
                             <button
                                 onClick={markAsComplete}
-                                className="w-full mb-4 py-4 rounded-base bg-accent text-foreground font-bold border-2 border-border shadow-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-shadow-sm transition-all mt-8 flex items-center justify-center gap-2"
+                                className="w-full mb-4 py-4 rounded-base bg-accent text-foreground font-bold shadow-shadow hover:-translate-y-1 hover:shadow-shadow-lg transition-all mt-8 flex items-center justify-center gap-2"
                             >
                                 <CheckCircle size={20} strokeWidth={2.5} />
                                 Tandai Bab Ini Selesai (+10 XP)
@@ -292,7 +292,7 @@ export default function MaterialDetail() {
                             <motion.div
                                 initial={{ opacity: 0, y: -10 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="mb-4 p-4 rounded-base bg-background border-2 border-border text-center"
+                                className="mb-4 p-4 rounded-full bg-mint text-center"
                             >
                                 <span className="text-foreground font-bold">
                                     +10 XP! Progres {useSupabase ? 'tersimpan di cloud' : 'tersimpan lokal'}.
@@ -301,11 +301,11 @@ export default function MaterialDetail() {
                         )}
 
                         {/* Navigation Buttons */}
-                        <div className="flex items-center justify-between pt-6 border-t-2 border-border">
+                        <div className="flex items-center justify-between pt-6 border-t-2 border-background">
                             <button
                                 onClick={() => setActiveChapter(Math.max(0, activeChapter - 1))}
                                 disabled={activeChapter === 0}
-                                className="flex items-center gap-2 px-4 py-2 rounded-base bg-secondary-background border-2 border-border text-foreground font-semibold hover:bg-background disabled:opacity-30 disabled:cursor-not-allowed transition-colors shadow-shadow-sm"
+                                className="flex items-center gap-2 px-4 py-2 rounded-base bg-secondary-background text-foreground font-semibold hover:bg-background disabled:opacity-30 disabled:cursor-not-allowed transition-colors shadow-shadow-sm"
                             >
                                 <ChevronLeft size={16} /> Sebelumnya
                             </button>
@@ -313,14 +313,14 @@ export default function MaterialDetail() {
                             {activeChapter === material.chapters.length - 1 ? (
                                 <Link
                                     to="/quiz"
-                                    className="flex items-center gap-2 px-6 py-2 rounded-base bg-accent text-foreground font-bold border-2 border-border shadow-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
+                                    className="flex items-center gap-2 px-6 py-2 rounded-base bg-accent text-foreground font-bold shadow-shadow-sm hover:-translate-y-1 hover:shadow-shadow transition-all"
                                 >
                                     Kerjakan Kuis
                                 </Link>
                             ) : (
                                 <button
                                     onClick={() => setActiveChapter(activeChapter + 1)}
-                                    className="flex items-center gap-2 px-4 py-2 rounded-base bg-main border-2 border-border text-foreground font-bold hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all shadow-shadow-sm"
+                                    className="flex items-center gap-2 px-4 py-2 rounded-base bg-main text-foreground font-bold hover:-translate-y-1 hover:shadow-shadow transition-all shadow-shadow-sm"
                                 >
                                     Selanjutnya <ChevronRight size={16} />
                                 </button>

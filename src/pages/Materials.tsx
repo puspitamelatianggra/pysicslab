@@ -45,7 +45,7 @@ export default function Materials() {
                     </p>
                 </motion.div>
 
-                <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div className="stiker-goyang grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
                     {subjects.map((subject, index) => (
                         <motion.div
                             key={subject.title}
@@ -54,8 +54,8 @@ export default function Materials() {
                             transition={{ delay: index * 0.1 }}
                         >
                             <Link to={subject.path} className="block h-full">
-                                <div className="bg-secondary-background border-2 border-border rounded-base p-8 shadow-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-shadow-sm transition-all h-full group">
-                                    <div className={`${subject.color} w-20 h-20 border-2 border-border rounded-base flex items-center justify-center mb-6 shadow-shadow group-hover:scale-105 transition-transform`}>
+                                <div className={`${subject.color} rounded-[28px] p-8 shadow-shadow hover:-translate-y-1 hover:shadow-shadow-lg transition-all h-full group`}>
+                                    <div className="bg-secondary-background w-20 h-20 rounded-full flex items-center justify-center mb-6 shadow-shadow-sm -rotate-6 group-hover:rotate-0 group-hover:scale-105 transition-transform">
                                         <subject.icon size={40} className="text-foreground" strokeWidth={3} />
                                     </div>
 
@@ -63,12 +63,12 @@ export default function Materials() {
                                         {subject.title}
                                     </h2>
 
-                                    <p className="text-muted mb-6">
+                                    <p className="text-foreground mb-6">
                                         {subject.description}
                                     </p>
 
-                                    <div className="flex items-center justify-between pt-4 border-t-2 border-border">
-                                        <span className="text-sm font-bold text-foreground bg-background px-3 py-1 border-2 border-border rounded-base">
+                                    <div className="flex items-center justify-between pt-4 border-t-2 border-foreground/10">
+                                        <span className="text-sm font-bold text-foreground bg-secondary-background px-3 py-1 rounded-full">
                                             {subject.chapters}
                                         </span>
                                         <div className="flex items-center text-foreground font-bold">
@@ -86,7 +86,7 @@ export default function Materials() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.3 }}
-                    className="mt-12 bg-background border-2 border-border rounded-base p-6 max-w-4xl mx-auto"
+                    className="mt-12 bg-mustard rounded-[28px] p-6 max-w-4xl mx-auto shadow-shadow sm:rotate-1"
                 >
                     <div className="flex items-start gap-4">
                         <div className="text-4xl">💡</div>
@@ -94,7 +94,7 @@ export default function Materials() {
                             <h3 className="text-foreground font-bold mb-2">
                                 Tips Belajar Efektif
                             </h3>
-                            <p className="text-muted text-sm">
+                            <p className="text-foreground text-sm">
                                 Bacalah materi secara berurutan dari bab pertama. Setelah memahami setiap bab,
                                 kerjakan kuis terkait untuk menguji pemahamanmu. Gunakan Lab Virtual untuk
                                 memvisualisasikan konsep yang sulit dipahami.

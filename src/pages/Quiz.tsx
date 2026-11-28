@@ -86,7 +86,7 @@ export default function QuizPage() {
                         </p>
                     </motion.div>
 
-                    <div className="grid md:grid-cols-2 gap-6">
+                    <div className="stiker-goyang grid md:grid-cols-2 gap-6">
                         {quizzes.map((quiz, index) => {
                             const material = allMaterials.find((m: any) => m.id === quiz.materialId);
                             return (
@@ -95,10 +95,10 @@ export default function QuizPage() {
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: index * 0.1 }}
-                                    className="bg-secondary-background border-2 border-border rounded-base p-6 shadow-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-shadow-sm transition-all"
+                                    className="bg-secondary-background rounded-base p-6 shadow-shadow hover:-translate-y-1 hover:shadow-shadow-lg transition-all"
                                 >
                                     <div className="flex items-center gap-3 mb-4">
-                                        <div className={`w-12 h-12 rounded-base ${material?.color || 'bg-main'} border-2 border-border flex items-center justify-center text-xl shadow-shadow-sm`}>
+                                        <div className={`w-12 h-12 rounded-full ${material?.color || 'bg-main'} flex items-center justify-center text-xl`}>
                                             {material?.icon || '📝'}
                                         </div>
                                         <div>
@@ -127,12 +127,12 @@ export default function QuizPage() {
                                             const count = quiz.questions.filter(q => q.difficulty === diff).length;
                                             if (count === 0) return null;
                                             const colors = {
-                                                mudah: 'bg-green-100 text-green-700 border-green-500',
-                                                sedang: 'bg-yellow-100 text-yellow-700 border-yellow-500',
-                                                sulit: 'bg-red-100 text-red-700 border-red-500'
+                                                mudah: 'bg-mint text-foreground border-transparent',
+                                                sedang: 'bg-mustard text-foreground border-transparent',
+                                                sulit: 'bg-accent text-foreground border-transparent'
                                             };
                                             return (
-                                                <span key={diff} className={`px-2 py-0.5 rounded-base text-xs font-bold border-2 ${colors[diff as keyof typeof colors]}`}>
+                                                <span key={diff} className={`px-2.5 py-0.5 rounded-full text-xs font-bold border-2 ${colors[diff as keyof typeof colors]}`}>
                                                     {diff} ({count})
                                                 </span>
                                             );
@@ -141,7 +141,7 @@ export default function QuizPage() {
 
                                     <button
                                         onClick={() => startQuiz(quiz)}
-                                        className="w-full py-3 rounded-base bg-accent text-foreground font-bold border-2 border-border shadow-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
+                                        className="w-full py-3 rounded-base bg-accent text-foreground font-bold shadow-shadow-sm hover:-translate-y-1 hover:shadow-shadow transition-all"
                                     >
                                         Mulai Kuis
                                     </button>
@@ -168,11 +168,11 @@ export default function QuizPage() {
                             <span className="text-sm text-muted">
                                 Soal {currentQuestion + 1} dari {selectedQuiz.questions.length}
                             </span>
-                            <span className="px-2 py-0.5 text-sm text-foreground font-bold bg-accent border-2 border-border rounded-base">
+                            <span className="px-3 py-0.5 text-sm text-foreground font-bold bg-mustard rounded-full">
                                 Skor: {score}/{currentQuestion + (showExplanation ? 1 : 0)}
                             </span>
                         </div>
-                        <div className="h-3 bg-secondary-background border-2 border-border rounded-full overflow-hidden">
+                        <div className="h-3 bg-secondary-background rounded-full overflow-hidden">
                             <motion.div
                                 animate={{ width: `${progress}%` }}
                                 className="h-full bg-accent"
@@ -187,13 +187,13 @@ export default function QuizPage() {
                             initial={{ opacity: 0, x: 20 }}
                             animate={{ opacity: 1, x: 0 }}
                             exit={{ opacity: 0, x: -20 }}
-                            className="bg-secondary-background border-2 border-border rounded-base p-6 md:p-8 shadow-shadow"
+                            className="bg-secondary-background rounded-[28px] p-6 md:p-8 shadow-shadow"
                         >
                             {/* Difficulty Badge */}
                             <div className="mb-4">
-                                <span className={`px-3 py-1 rounded-base text-xs font-bold border-2 ${question.difficulty === 'mudah' ? 'bg-green-100 text-green-700 border-green-500' :
-                                    question.difficulty === 'sedang' ? 'bg-yellow-100 text-yellow-700 border-yellow-500' :
-                                        'bg-red-100 text-red-700 border-red-500'
+                                <span className={`px-3 py-1 rounded-full text-xs font-bold border-2 ${question.difficulty === 'mudah' ? 'bg-mint text-foreground border-transparent' :
+                                    question.difficulty === 'sedang' ? 'bg-mustard text-foreground border-transparent' :
+                                        'bg-accent text-foreground border-transparent'
                                     }`}>
                                     {question.difficulty.charAt(0).toUpperCase() + question.difficulty.slice(1)}
                                 </span>
@@ -211,17 +211,17 @@ export default function QuizPage() {
                                     const isCorrect = index === question.correctAnswer;
                                     const showResult = showExplanation;
 
-                                    let optionClass = 'bg-background border-2 border-border hover:bg-main';
+                                    let optionClass = 'bg-background hover:bg-cobalt-soft hover:-translate-y-0.5';
                                     if (showResult) {
                                         if (isCorrect) {
-                                            optionClass = 'bg-green-100 border-2 border-green-500';
+                                            optionClass = 'bg-mint border-2 border-mint rotate-1';
                                         } else if (isSelected && !isCorrect) {
-                                            optionClass = 'bg-red-100 border-2 border-red-500';
+                                            optionClass = 'bg-accent border-2 border-accent -rotate-1';
                                         } else {
-                                            optionClass = 'bg-background border-2 border-border opacity-50';
+                                            optionClass = 'bg-background opacity-50';
                                         }
                                     } else if (isSelected) {
-                                        optionClass = 'bg-main border-2 border-border';
+                                        optionClass = 'bg-main';
                                     }
 
                                     return (
@@ -229,18 +229,18 @@ export default function QuizPage() {
                                             key={index}
                                             onClick={() => handleAnswer(index)}
                                             disabled={showExplanation}
-                                            className={`w-full text-left p-4 rounded-base transition-all shadow-shadow-sm ${optionClass}`}
+                                            className={`w-full text-left px-5 py-4 rounded-[20px] transition-all ${optionClass}`}
                                         >
                                             <div className="flex items-center gap-3">
-                                                <span className="w-8 h-8 rounded-base bg-secondary-background border-2 border-border flex items-center justify-center text-sm font-bold text-foreground">
+                                                <span className="w-8 h-8 shrink-0 rounded-full bg-secondary-background flex items-center justify-center text-sm font-bold text-foreground">
                                                     {String.fromCharCode(65 + index)}
                                                 </span>
                                                 <span className="text-foreground flex-1">{option}</span>
                                                 {showResult && isCorrect && (
-                                                    <CheckCircle size={20} className="text-green-600" />
+                                                    <CheckCircle size={20} className="text-foreground" />
                                                 )}
                                                 {showResult && isSelected && !isCorrect && (
-                                                    <XCircle size={20} className="text-red-600" />
+                                                    <XCircle size={20} className="text-foreground" />
                                                 )}
                                             </div>
                                         </button>
@@ -253,7 +253,7 @@ export default function QuizPage() {
                                 <motion.div
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    className="bg-main border-2 border-border rounded-base p-4 mb-6 shadow-shadow-sm"
+                                    className="bg-main rounded-[20px] p-4 mb-6"
                                 >
                                     <h4 className="text-foreground font-bold mb-2 flex items-center gap-2">
                                         <Zap size={16} /> Pembahasan
@@ -268,7 +268,7 @@ export default function QuizPage() {
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     onClick={nextQuestion}
-                                    className="w-full py-3 rounded-base bg-accent text-foreground font-bold border-2 border-border shadow-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-shadow-sm transition-all flex items-center justify-center gap-2"
+                                    className="w-full py-3 rounded-base bg-accent text-foreground font-bold shadow-shadow hover:-translate-y-1 hover:shadow-shadow-lg transition-all flex items-center justify-center gap-2"
                                 >
                                     {currentQuestion < selectedQuiz.questions.length - 1 ? (
                                         <>Soal Berikutnya <ArrowRight size={18} /></>
@@ -295,15 +295,15 @@ export default function QuizPage() {
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className="bg-secondary-background border-2 border-border rounded-base p-8 text-center shadow-shadow"
+                        className="bg-secondary-background rounded-[28px] p-8 text-center shadow-shadow"
                     >
                         {/* Score Circle */}
                         <div className="relative w-40 h-40 mx-auto mb-6">
                             <svg className="w-full h-full transform -rotate-90">
-                                <circle cx="80" cy="80" r="70" stroke="#FFF7ED" strokeWidth="8" fill="none" />
+                                <circle cx="80" cy="80" r="70" stroke="#EDF1F5" strokeWidth="8" fill="none" />
                                 <motion.circle
                                     cx="80" cy="80" r="70"
-                                    stroke={percentage >= 70 ? '#10b981' : percentage >= 50 ? '#f59e0b' : '#ef4444'}
+                                    stroke={percentage >= 70 ? '#38D39F' : percentage >= 50 ? '#FCD227' : '#FF4D2D'}
                                     strokeWidth="8"
                                     fill="none"
                                     strokeDasharray={`${2 * Math.PI * 70}`}
@@ -334,12 +334,12 @@ export default function QuizPage() {
                         </p>
 
                         {/* XP Earned */}
-                        <div className="bg-main border-2 border-border rounded-base p-4 mb-6 shadow-shadow-sm">
+                        <div className="bg-mustard rounded-[20px] p-4 mb-6 -rotate-1">
                             <div className="flex items-center justify-center gap-2">
                                 <Zap className="text-foreground" size={20} />
                                 <span className="text-xl font-bold text-foreground">+{xpEarned} XP</span>
                             </div>
-                            <p className="text-xs text-muted mt-1">diperoleh dari kuis ini</p>
+                            <p className="text-xs text-foreground mt-1">diperoleh dari kuis ini</p>
                         </div>
 
                         {/* Answer Summary */}
@@ -347,9 +347,9 @@ export default function QuizPage() {
                             {selectedQuiz.questions.map((_, index) => (
                                 <div
                                     key={index}
-                                    className={`w-full aspect-square rounded-base flex items-center justify-center text-sm font-bold border-2 ${answers[index] === selectedQuiz.questions[index].correctAnswer
-                                        ? 'bg-green-100 text-green-700 border-green-500'
-                                        : 'bg-red-100 text-red-700 border-red-500'
+                                    className={`w-full aspect-square rounded-full flex items-center justify-center text-sm font-bold border-2 ${answers[index] === selectedQuiz.questions[index].correctAnswer
+                                        ? 'bg-mint text-foreground border-transparent'
+                                        : 'bg-accent text-foreground border-transparent'
                                         }`}
                                 >
                                     {index + 1}
@@ -361,13 +361,13 @@ export default function QuizPage() {
                         <div className="flex gap-3">
                             <button
                                 onClick={() => startQuiz(selectedQuiz)}
-                                className="flex-1 py-3 rounded-base bg-secondary-background border-2 border-border text-foreground font-bold hover:bg-main/50 transition-colors flex items-center justify-center gap-2 shadow-shadow-sm"
+                                className="flex-1 py-3 rounded-base bg-secondary-background text-foreground font-bold hover:bg-main/50 transition-colors flex items-center justify-center gap-2 shadow-shadow-sm"
                             >
                                 <RotateCcw size={16} /> Ulangi
                             </button>
                             <button
                                 onClick={resetQuiz}
-                                className="flex-1 py-3 rounded-base bg-accent text-foreground font-bold border-2 border-border hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-shadow-sm transition-all shadow-shadow-sm"
+                                className="flex-1 py-3 rounded-base bg-accent text-foreground font-bold hover:-translate-y-1 hover:shadow-shadow-lg transition-all shadow-shadow-sm"
                             >
                                 Kuis Lainnya
                             </button>

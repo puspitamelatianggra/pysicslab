@@ -48,14 +48,14 @@ const latihanGroups: NavGroup[] = [
 ];
 
 const linkClass = (active: boolean) =>
-    `px-3 py-2 text-[15px] font-semibold rounded-base border-2 transition-colors ${active
-        ? 'bg-main border-border'
-        : 'border-transparent hover:bg-main/40 hover:border-border'
+    `px-4 py-2 text-[15px] font-semibold rounded-full transition-colors ${active
+        ? 'bg-main text-foreground'
+        : 'text-foreground hover:bg-secondary-background'
     }`;
 
 function SoonTag() {
     return (
-        <span className="ml-2 px-1.5 py-px text-[11px] font-semibold text-muted bg-background border border-border rounded-base align-middle">
+        <span className="ml-2 px-2 py-px text-[11px] font-semibold text-muted bg-background rounded-full align-middle">
             Segera hadir
         </span>
     );
@@ -144,9 +144,9 @@ export default function Navbar() {
                         transition={{ duration: 0.12 }}
                         className={`absolute top-full left-0 pt-2 ${width}`}
                     >
-                        <div className="bg-secondary-background border-2 border-border rounded-base shadow-shadow p-1.5">
+                        <div className="bg-secondary-background rounded-[24px] shadow-shadow-lg p-2">
                             {groups.map((group, gi) => (
-                                <div key={group.label ?? gi} className={gi > 0 ? 'mt-1.5 pt-1.5 border-t-2 border-border' : ''}>
+                                <div key={group.label ?? gi} className={gi > 0 ? 'mt-1.5 pt-1.5 border-t-2 border-background' : ''}>
                                     {group.label && (
                                         <div className="px-3 pt-1 pb-0.5 text-xs font-semibold text-muted">
                                             {group.label}
@@ -156,7 +156,7 @@ export default function Navbar() {
                                         <Link
                                             key={item.path}
                                             to={item.path}
-                                            className="block px-3 py-2 rounded-base hover:bg-main/30 transition-colors"
+                                            className="block px-3 py-2 rounded-2xl hover:bg-background transition-colors"
                                         >
                                             <div className="font-semibold text-foreground text-sm">
                                                 {item.name}
@@ -179,7 +179,7 @@ export default function Navbar() {
             <button
                 onClick={() => toggleDropdown(id)}
                 aria-expanded={activeDropdown === id}
-                className="w-full flex items-center justify-between px-3 py-3 text-[15px] font-semibold rounded-base border-2 border-transparent hover:bg-main/40 hover:border-border"
+                className="w-full flex items-center justify-between px-4 py-3 text-[15px] font-semibold rounded-full hover:bg-background"
             >
                 {label}
                 <ChevronDown size={16} className={`transition-transform ${activeDropdown === id ? 'rotate-180' : ''}`} />
@@ -201,7 +201,7 @@ export default function Navbar() {
                                     <Link
                                         key={item.path}
                                         to={item.path}
-                                        className="block px-3 py-2 text-sm rounded-base hover:bg-main/30"
+                                        className="block px-3 py-2 text-sm rounded-2xl hover:bg-background"
                                     >
                                         <div className="font-semibold text-foreground">
                                             {item.name}
@@ -219,21 +219,21 @@ export default function Navbar() {
     );
 
     return (
-        <nav className="w-full bg-background border-b-2 border-border sticky top-0 z-50">
+        <nav className="w-full bg-background/85 backdrop-blur-md sticky top-0 z-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between h-16">
+                <div className="flex items-center justify-between gap-4 h-[72px]">
                     {/* Logo */}
-                    <Link to="/" className="flex items-center gap-2">
-                        <div className="w-9 h-9 bg-main border-2 border-border rounded-base flex items-center justify-center">
-                            <Atom size={20} className="text-foreground" strokeWidth={2.5} />
+                    <Link to="/" className="flex items-center gap-2 shrink-0">
+                        <div className="w-10 h-10 bg-accent rounded-full flex items-center justify-center">
+                            <Atom size={22} className="text-foreground" strokeWidth={2.5} />
                         </div>
-                        <span className="font-display text-xl font-bold text-foreground">
+                        <span className="font-display text-xl font-extrabold tracking-tight text-foreground">
                             Fermions+
                         </span>
                     </Link>
 
                     {/* Desktop Menu */}
-                    <div className="hidden lg:flex items-center gap-1">
+                    <div className="hidden lg:flex flex-1 items-center justify-center gap-1 xl:gap-3">
                         <Link to="/" className={linkClass(location.pathname === '/')}>
                             Beranda
                         </Link>
@@ -251,12 +251,14 @@ export default function Navbar() {
                                 {item.name}
                             </Link>
                         ))}
+                    </div>
 
-                        {/* Login/Logout Button */}
+                    {/* Tombol Masuk/Keluar (pil kontras tinggi) */}
+                    <div className="hidden lg:block shrink-0">
                         {isLoggedIn ? (
                             <button
                                 onClick={handleLogout}
-                                className="ml-3 px-4 py-2 bg-secondary-background text-foreground font-semibold text-sm border-2 border-border rounded-base shadow-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all flex items-center gap-2"
+                                className="px-5 py-2.5 bg-secondary-background text-foreground font-bold text-sm rounded-full shadow-shadow-sm hover:-translate-y-0.5 hover:shadow-shadow transition-all flex items-center gap-2"
                             >
                                 <LogOut size={16} />
                                 Keluar
@@ -264,7 +266,7 @@ export default function Navbar() {
                         ) : (
                             <Link
                                 to="/login"
-                                className="ml-3 px-5 py-2 bg-accent text-foreground font-semibold text-sm border-2 border-border rounded-base shadow-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
+                                className="inline-block px-7 py-3 bg-accent text-foreground font-bold text-[15px] rounded-full shadow-shadow-sm hover:-translate-y-0.5 hover:shadow-shadow transition-all"
                             >
                                 Masuk
                             </Link>
@@ -276,7 +278,7 @@ export default function Navbar() {
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                         aria-label={isMobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
                         aria-expanded={isMobileMenuOpen}
-                        className="lg:hidden p-2 text-foreground border-2 border-border rounded-base"
+                        className="lg:hidden p-2.5 text-foreground bg-secondary-background rounded-full shadow-shadow-sm"
                     >
                         {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
                     </button>
@@ -285,11 +287,11 @@ export default function Navbar() {
 
             {/* Mobile Menu */}
             {isMobileMenuOpen && (
-                <div className="lg:hidden bg-background border-t-2 border-border max-h-[calc(100vh-4rem)] overflow-y-auto">
-                    <div className="px-4 py-3 space-y-1">
+                <div className="lg:hidden px-4 pb-4 max-h-[calc(100vh-72px)] overflow-y-auto">
+                    <div className="bg-secondary-background rounded-[24px] shadow-shadow-lg p-3 space-y-1">
                         <Link
                             to="/"
-                            className="block px-3 py-3 text-[15px] font-semibold rounded-base border-2 border-transparent hover:bg-main/40 hover:border-border"
+                            className="block px-4 py-3 text-[15px] font-semibold rounded-full hover:bg-background"
                         >
                             Beranda
                         </Link>
@@ -299,7 +301,7 @@ export default function Navbar() {
 
                         <Link
                             to="/lab"
-                            className="block px-3 py-3 text-[15px] font-semibold rounded-base border-2 border-transparent hover:bg-main/40 hover:border-border"
+                            className="block px-4 py-3 text-[15px] font-semibold rounded-full hover:bg-background"
                         >
                             Lab Virtual
                         </Link>
@@ -308,7 +310,7 @@ export default function Navbar() {
                             <Link
                                 key={item.path}
                                 to={item.path}
-                                className="block px-3 py-3 text-[15px] font-semibold rounded-base border-2 border-transparent hover:bg-main/40 hover:border-border"
+                                className="block px-4 py-3 text-[15px] font-semibold rounded-full hover:bg-background"
                             >
                                 {item.name}
                             </Link>
@@ -321,14 +323,14 @@ export default function Navbar() {
                                         handleLogout();
                                         setIsMobileMenuOpen(false);
                                     }}
-                                    className="block w-full px-4 py-3 bg-secondary-background text-foreground text-sm font-semibold text-center border-2 border-border rounded-base shadow-shadow-sm"
+                                    className="block w-full px-4 py-3 bg-background text-foreground text-sm font-bold text-center rounded-full"
                                 >
                                     Keluar
                                 </button>
                             ) : (
                                 <Link
                                     to="/login"
-                                    className="block px-4 py-3 bg-accent text-foreground text-sm font-semibold text-center border-2 border-border rounded-base shadow-shadow-sm"
+                                    className="block px-4 py-3 bg-accent text-foreground text-sm font-bold text-center rounded-full"
                                 >
                                     Masuk
                                 </Link>

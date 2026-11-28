@@ -266,46 +266,87 @@ export default function JangkaSorong() {
 
     const gambar = (ctx: Ctx, w: number, h: number) => {
         const c = warnaSim();
-        const hAtas = Math.round(h * 0.44);
-        const x0 = 36; // angka 0 skala utama = sisi dalam rahang tetap
-        const ppmA = (w - x0 - 22) / (PANJANG_SKALA_UTAMA + 2);
-        const yB = 30; // sisi atas batang
-        const tb = 18; // tebal batang
-        const panjangRahang = Math.max(44, Math.min(hAtas - yB - tb - 14, 34 * ppmA + 12));
-        const X = (mm: number) => x0 + mm * ppmA;
         const b = bukaan / 100;
-        const xj = X(b);
 
-        /* Gambar utuh */
-        // Batang dan skala utama
-        kotak(ctx, x0 - 28, yB, X(PANJANG_SKALA_UTAMA) - x0 + 34, tb, { isi: c.kisi, tebal: 2 });
-        const tiapMm = ppmA >= 3;
+        /* Gambar utuh, digambar dengan ukuran jangka sorong 150 mm yang sebenarnya.
+           Koordinat dunia dalam mm: x = 0 di angka 0 skala utama (muka dalam rahang tetap),
+           y = 0 di sisi atas batang, y bertambah ke bawah. Skala mendatar = skala tegak. */
+        const DUNIA_KIRI = -22;
+        const DUNIA_LEBAR = 197; // dari ujung kiri kepala sampai sedikit lewat ujung batang
+        const DUNIA_ATAS = -19;  // ujung rahang dalam
+        const DUNIA_TINGGI = 81; // sampai ujung rahang luar
+        const ppmA = Math.min((w - 16) / DUNIA_LEBAR, (h - 190) / DUNIA_TINGGI);
+        const hAtas = Math.round(DUNIA_TINGGI * ppmA + 14);
+        const X = (mm: number) => 8 + (mm - DUNIA_KIRI) * ppmA;
+        const Y = (mm: number) => 8 + (mm - DUNIA_ATAS) * ppmA;
+        const P = (x: number, y: number): [number, number] => [X(x), Y(y)];
+
+        const TEBAL_BATANG = 16;
+        const UJUNG_BATANG = 160;
+        const Y_SKALA = 10;       // garis batas skala utama dan skala nonius
+        const UJUNG_RAHANG = 58;  // ujung rahang luar
+        const PANJANG_BADAN = Math.max(48, N + 9); // badan nonius cukup panjang untuk N skala
+
+        // Batang utama
+        kotak(ctx, X(-20), Y(0), (UJUNG_BATANG + 20) * ppmA, TEBAL_BATANG * ppmA, { isi: c.kisi, tebal: 2 });
+        // Batang pengukur kedalaman keluar dari ujung batang sejauh bukaan
+        if (b > 0.3) kotak(ctx, X(UJUNG_BATANG), Y(7), b * ppmA, 2 * ppmA, { isi: c.kisi, tebal: 1.5 });
+
+        // Skala utama: garis tiap 1 mm turun dari tepi atas ke garis batas, angka tiap 1 cm
+        const tiapMm = ppmA >= 2.2;
+        const ukAngkaA = jepit(3.4 * ppmA, 8, 13);
+        const angkaTiap = 10 * ppmA >= 16 ? 10 : 20;
         for (let mm = 0; mm <= PANJANG_SKALA_UTAMA; mm += tiapMm ? 1 : 5) {
-            const panjang = mm % 10 === 0 ? 7 : mm % 5 === 0 ? 5 : 3;
-            garis(ctx, X(mm), yB, X(mm), yB + panjang, { tebal: 1 });
+            const panjang = mm % 10 === 0 ? 4 : mm % 5 === 0 ? 3 : 2;
+            garis(ctx, X(mm), Y(Y_SKALA), X(mm), Y(Y_SKALA - panjang), { tebal: mm % 10 === 0 ? 1.4 : 1 });
+            if (mm % angkaTiap === 0) label(ctx, String(mm / 10), X(mm), Y(Y_SKALA - 4.4), { rata: 'center', dasar: 'bottom', ukuran: ukAngkaA, tebal: 600 });
         }
-        // Rahang tetap (rahang bawah untuk mengukur luar, taring atas untuk mengukur dalam)
-        const yR = yB + tb;
-        poligon(ctx, [[x0 - 28, yR], [x0, yR], [x0, yR + panjangRahang], [x0 - 10, yR + panjangRahang + 10], [x0 - 28, yR + panjangRahang * 0.4]], c.kisi);
-        poligon(ctx, [[x0 - 16, yB], [x0 - 16, yB - 12], [x0 - 2, yB - 22], [x0, yB - 22], [x0, yB]], c.kisi);
+        garis(ctx, X(-20), Y(Y_SKALA), X(UJUNG_BATANG), Y(Y_SKALA), { tebal: 1 });
+        label(ctx, 'cm', X(-17), Y(Y_SKALA - 4.4), { dasar: 'bottom', ukuran: Math.max(8, ukAngkaA - 2), tebal: 600, warna: c.redup });
 
-        // Benda di antara rahang
-        if (mode === 'ukur') gambarBenda(ctx, x0, yR + panjangRahang * 0.55, ppmA, panjangRahang);
+        // Rahang tetap: rahang luar ke bawah (muka ukurnya lurus di x = 0), rahang dalam ke atas
+        poligon(ctx, [P(-20, TEBAL_BATANG), P(0, TEBAL_BATANG), P(0, UJUNG_RAHANG - 2), P(-1.5, UJUNG_RAHANG + 1), P(-6, UJUNG_RAHANG), P(-20, 30)], c.kisi);
+        poligon(ctx, [P(-9, 0), P(-1, -17), P(0, -17), P(0, 0)], c.kisi);
 
-        // Rahang geser dan pelat nonius
-        const lebarBadan = Math.max(64, (N - 1) * ppmA + 18);
-        poligon(ctx, [[xj, yR], [xj + 30, yR], [xj + 30, yR + panjangRahang * 0.4], [xj + 10, yR + panjangRahang + 10], [xj, yR + panjangRahang]], c.oranyeLembut);
-        poligon(ctx, [[xj, yB], [xj, yB - 22], [xj + 2, yB - 22], [xj + 16, yB - 12], [xj + 16, yB]], c.oranyeLembut);
-        kotak(ctx, xj, yB + tb * 0.5, lebarBadan, tb * 0.5 + 12, { isi: c.oranyeLembut, tebal: 2 });
+        // Benda di antara rahang luar
+        if (mode === 'ukur') gambarBenda(ctx, X(0), Y(TEBAL_BATANG + 21), ppmA, 34 * ppmA);
+
+        // Rahang geser (bentuknya cermin rahang tetap)
+        const ORANYE = c.oranyeLembut;
+        poligon(ctx, [P(b, TEBAL_BATANG), P(b + 20, TEBAL_BATANG), P(b + 20, 30), P(b + 6, UJUNG_RAHANG), P(b + 1.5, UJUNG_RAHANG + 1), P(b, UJUNG_RAHANG - 2)], ORANYE);
+        poligon(ctx, [P(b, 0), P(b, -17), P(b + 1, -17), P(b + 9, 0)], ORANYE);
+
+        // Badan nonius membungkus batang: bibir atas, pelat depan berskala nonius, dan dua sisi.
+        // Bagian batang di antara bibir atas dan pelat tetap terlihat seperti jendela.
+        kotak(ctx, X(b), Y(-2.5), PANJANG_BADAN * ppmA, 2.5 * ppmA, { isi: ORANYE, tebal: 2 });
+        kotak(ctx, X(b + PANJANG_BADAN - 4), Y(-2.5), 4 * ppmA, (TEBAL_BATANG + 8.5) * ppmA, { isi: ORANYE, tebal: 2 });
+        kotak(ctx, X(b), Y(Y_SKALA), PANJANG_BADAN * ppmA, (TEBAL_BATANG + 6 - Y_SKALA) * ppmA, { isi: ORANYE, tebal: 2 });
         for (let i = 0; i <= N; i += N === 50 ? 5 : N === 20 ? 2 : 1) {
             const x = X(posisiGarisNonius(bukaan, N, i));
-            garis(ctx, x, yB + tb * 0.5, x, yB + tb * 0.5 + 5, { tebal: 1 });
+            const berangka = i % (N === 10 ? 5 : N / 2) === 0;
+            garis(ctx, x, Y(Y_SKALA), x, Y(Y_SKALA + (berangka ? 3.5 : 2.2)), { tebal: 1 });
         }
-        bulat(ctx, xj + lebarBadan - 12, yB - 6, 6, { isi: c.kisi, tebal: 2 }); // sekrup pengunci
+        if (ppmA >= 2.5) {
+            label(ctx, `${angka(1 / N, 2)} mm`, X(b + PANJANG_BADAN - 6), Y(TEBAL_BATANG + 2.6), { rata: 'right', ukuran: Math.max(8, ukAngkaA - 2), tebal: 600 });
+        }
+        // Sekrup pengunci di atas dan penahan ibu jari di bawah
+        kotak(ctx, X(b + PANJANG_BADAN * 0.55), Y(-7.5), 8 * ppmA, 5 * ppmA, { isi: c.kisi, tebal: 2 });
+        for (let k = 1; k < 4; k++) garis(ctx, X(b + PANJANG_BADAN * 0.55 + k * 2), Y(-7.5), X(b + PANJANG_BADAN * 0.55 + k * 2), Y(-2.5), { tebal: 1 });
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(X(b + PANJANG_BADAN - 16), Y(TEBAL_BATANG + 6), 6 * ppmA, 0, Math.PI);
+        ctx.closePath();
+        ctx.fillStyle = c.kisi;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = c.gelap;
+        ctx.stroke();
+        ctx.restore();
 
         if (mode === 'ukur') {
-            const teks = menjepit ? 'rahang menjepit benda' : 'geser rahang sampai menyentuh benda';
-            label(ctx, teks, Math.min(w - 10, xj + 40), yR + panjangRahang * 0.75, { rata: w - xj < 200 ? 'right' : 'left', ukuran: 11, tebal: 600, latar: menjepit ? c.lime : undefined, bingkai: menjepit });
+            // Teks pendek supaya selalu muat di kanan rahang geser, juga di layar HP
+            const teks = menjepit ? 'menjepit benda' : 'belum menjepit';
+            label(ctx, teks, X(b + 23), Y(UJUNG_RAHANG - 8), { ukuran: 11, tebal: 600, latar: menjepit ? c.lime : undefined, bingkai: menjepit });
         }
 
         /* Perbesaran skala di sekitar nonius */

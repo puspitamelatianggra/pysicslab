@@ -20,8 +20,8 @@ interface PeriksaBacaanProps {
 }
 
 const GAYA_UMPAN = {
-    benar: 'bg-main',
-    salah: 'bg-accent-soft',
+    benar: 'bg-mint',
+    salah: 'bg-accent',
     info: 'bg-background',
 };
 
@@ -39,7 +39,7 @@ const IKON_UMPAN = {
 export default function PeriksaBacaan({ label, satuan, nilai, onUbah, onPeriksa, umpan, aksiLain, nonaktif }: PeriksaBacaanProps) {
     const id = useId();
     return (
-        <div className="bg-secondary-background border-2 border-border rounded-base p-3 space-y-2.5">
+        <div className="bg-background rounded-[20px] p-3 space-y-2.5">
             <label htmlFor={id} className="block text-sm font-semibold text-foreground">{label}</label>
             <div className="flex flex-wrap items-center gap-2">
                 <div className="flex items-center gap-2 flex-1 min-w-[10rem]">
@@ -56,7 +56,7 @@ export default function PeriksaBacaan({ label, satuan, nilai, onUbah, onPeriksa,
                         onKeyDown={(e) => {
                             if (e.key === 'Enter') onPeriksa();
                         }}
-                        className="min-h-11 w-full min-w-0 px-3 rounded-base border-2 border-border bg-secondary-background font-display text-lg font-bold tabular-nums text-foreground placeholder:text-muted placeholder:font-medium placeholder:text-sm disabled:opacity-40"
+                        className="isian min-h-11 w-full min-w-0 px-4 font-display text-lg font-bold tabular-nums text-foreground placeholder:text-muted placeholder:font-medium placeholder:text-sm disabled:opacity-40"
                     />
                     <span className="text-sm font-bold text-foreground">{satuan}</span>
                 </div>
@@ -64,7 +64,7 @@ export default function PeriksaBacaan({ label, satuan, nilai, onUbah, onPeriksa,
                     type="button"
                     onClick={onPeriksa}
                     disabled={nonaktif}
-                    className="inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-base border-2 border-border bg-accent text-sm font-bold text-foreground shadow-shadow-sm transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none disabled:opacity-40 disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:shadow-shadow-sm"
+                    className="inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-full bg-accent text-sm font-bold text-foreground shadow-shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-shadow disabled:opacity-40 disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:shadow-shadow-sm"
                 >
                     <IconCheck size={18} stroke={2.5} aria-hidden="true" />
                     Periksa
@@ -73,7 +73,7 @@ export default function PeriksaBacaan({ label, satuan, nilai, onUbah, onPeriksa,
             </div>
             <div aria-live="polite">
                 {umpan && (
-                    <div className={`flex items-start gap-2.5 border-2 border-border rounded-base px-3 py-2 ${GAYA_UMPAN[umpan.jenis]}`}>
+                    <div className={`flex items-start gap-2.5 rounded-2xl px-3 py-2 ${GAYA_UMPAN[umpan.jenis]}`}>
                         <span className="mt-0.5 shrink-0 text-foreground">{IKON_UMPAN[umpan.jenis]}</span>
                         <p className="text-sm font-semibold text-foreground">{umpan.teks}</p>
                     </div>

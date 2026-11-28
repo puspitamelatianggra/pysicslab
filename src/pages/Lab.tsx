@@ -32,7 +32,7 @@ export default function Lab() {
     }, [phetTerbuka]);
 
     const kelasSaring = (aktif: boolean) =>
-        `flex-shrink-0 inline-flex items-center gap-2 min-h-11 px-4 rounded-base border-2 border-border text-sm font-semibold text-foreground transition-all ${aktif
+        `flex-shrink-0 inline-flex items-center gap-2 min-h-11 px-4 rounded-base text-sm font-semibold text-foreground transition-all ${aktif
             ? 'bg-main shadow-shadow-sm'
             : 'bg-secondary-background hover:bg-background'}`;
 
@@ -64,12 +64,12 @@ export default function Lab() {
                 </div>
 
                 {/* Simulasi buatan sendiri */}
-                <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <ul className="stiker-goyang grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {tampil.map((sim) => {
                         const { label, Ikon } = BIDANG[sim.bidang];
                         const isi = (
                             <>
-                                <div className="aspect-[16/10] border-b-2 border-border bg-secondary-background flex items-center justify-center overflow-hidden">
+                                <div className="aspect-[16/10] bg-background flex items-center justify-center overflow-hidden">
                                     {sim.siap ? (
                                         <img
                                             src={gambarSim(sim.slug)}
@@ -85,12 +85,12 @@ export default function Lab() {
                                 </div>
                                 <div className="p-5">
                                     <div className="flex items-center gap-2 mb-2">
-                                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-base bg-background border-2 border-border text-xs font-bold text-foreground">
+                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-background text-xs font-bold text-foreground">
                                             <Ikon size={14} stroke={2.2} aria-hidden="true" />
                                             {label}
                                         </span>
                                         {!sim.siap && (
-                                            <span className="px-2 py-0.5 rounded-base bg-accent-soft border-2 border-border text-xs font-bold text-foreground">
+                                            <span className="px-2.5 py-0.5 rounded-full bg-mustard text-xs font-bold text-foreground">
                                                 Segera hadir
                                             </span>
                                         )}
@@ -105,12 +105,12 @@ export default function Lab() {
                                 {sim.siap ? (
                                     <Link
                                         to={`/lab/${sim.slug}`}
-                                        className="block h-full bg-secondary-background border-2 border-border rounded-base overflow-hidden shadow-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-shadow-sm transition-all"
+                                        className="block h-full bg-secondary-background rounded-[28px] overflow-hidden shadow-shadow hover:-translate-y-1 hover:shadow-shadow-lg transition-all"
                                     >
                                         {isi}
                                     </Link>
                                 ) : (
-                                    <div className="h-full bg-secondary-background border-2 border-dashed border-border rounded-base overflow-hidden">
+                                    <div className="h-full bg-secondary-background border-2 border-dashed border-border-kuat/40 rounded-[28px] overflow-hidden">
                                         {isi}
                                     </div>
                                 )}
@@ -126,13 +126,13 @@ export default function Lab() {
                         Simulasi tambahan buatan PhET Interactive Simulations (University of Colorado Boulder). Gratis dan
                         berbahasa Inggris. Kalau simulasi tidak muncul di sini, buka di tab baru.
                     </p>
-                    <ul className="bg-secondary-background border-2 border-border rounded-base divide-y-2 divide-border">
+                    <ul className="bg-secondary-background rounded-[28px] shadow-shadow divide-y-2 divide-background overflow-hidden">
                         {simulations.map((sim) => {
                             const Ikon = IKON_PHET[sim.icon] ?? IconTarget;
                             return (
                                 <li key={sim.id} className="flex flex-col sm:flex-row sm:items-center gap-3 p-4">
                                     <div className="flex items-start gap-3 flex-1 min-w-0">
-                                        <span className="shrink-0 w-10 h-10 flex items-center justify-center rounded-base border-2 border-border bg-background">
+                                        <span className="shrink-0 w-10 h-10 flex items-center justify-center rounded-full bg-cobalt-soft">
                                             <Ikon size={22} stroke={2} aria-hidden="true" />
                                         </span>
                                         <div className="min-w-0">
@@ -147,7 +147,7 @@ export default function Lab() {
                                         <button
                                             type="button"
                                             onClick={() => setPhetTerbuka(sim.id)}
-                                            className="min-h-11 px-4 rounded-base bg-main border-2 border-border text-foreground text-sm font-bold shadow-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
+                                            className="min-h-11 px-4 rounded-base bg-main text-foreground text-sm font-bold shadow-shadow-sm hover:-translate-y-1 hover:shadow-shadow transition-all"
                                         >
                                             Buka di sini
                                         </button>
@@ -156,7 +156,7 @@ export default function Lab() {
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             aria-label={`Buka ${sim.title} di tab baru`}
-                                            className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-base border-2 border-border bg-secondary-background text-foreground shadow-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
+                                            className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-base bg-secondary-background text-foreground shadow-shadow-sm hover:-translate-y-1 hover:shadow-shadow transition-all"
                                         >
                                             <ExternalLink size={16} aria-hidden="true" />
                                         </a>
@@ -177,10 +177,10 @@ export default function Lab() {
                             role="dialog"
                             aria-modal="true"
                             aria-label={phet.title}
-                            className="bg-secondary-background border-2 border-border rounded-base w-full max-w-5xl max-h-[90vh] overflow-hidden shadow-shadow"
+                            className="bg-secondary-background rounded-[28px] w-full max-w-5xl max-h-[90vh] overflow-hidden shadow-shadow-lg"
                             onClick={(e) => e.stopPropagation()}
                         >
-                            <div className="flex items-center justify-between gap-3 p-3 border-b-2 border-border bg-main">
+                            <div className="flex items-center justify-between gap-3 p-3 border-b-2 border-background bg-main">
                                 <div className="min-w-0">
                                     <h3 className="text-foreground font-bold truncate">{phet.title}</h3>
                                     <p className="text-xs font-semibold text-foreground">{phet.category} · PhET</p>
@@ -190,7 +190,7 @@ export default function Lab() {
                                         href={phet.fallbackUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1.5 min-h-11 px-3 rounded-base bg-secondary-background text-foreground text-sm font-semibold border-2 border-border shadow-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
+                                        className="inline-flex items-center gap-1.5 min-h-11 px-3 rounded-base bg-secondary-background text-foreground text-sm font-semibold shadow-shadow-sm hover:-translate-y-1 hover:shadow-shadow transition-all"
                                     >
                                         <ExternalLink size={14} aria-hidden="true" />
                                         Buka di tab baru
@@ -200,7 +200,7 @@ export default function Lab() {
                                         autoFocus
                                         onClick={() => setPhetTerbuka(null)}
                                         aria-label="Tutup simulasi"
-                                        className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-base bg-secondary-background border-2 border-border hover:bg-background transition-colors"
+                                        className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-base bg-secondary-background hover:bg-background transition-colors"
                                     >
                                         <X size={20} className="text-foreground" aria-hidden="true" />
                                     </button>

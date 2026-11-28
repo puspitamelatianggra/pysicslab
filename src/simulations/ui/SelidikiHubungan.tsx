@@ -186,7 +186,7 @@ export default function SelidikiHubungan({ bebas, terikat, tetap = [], percobaan
         labelY: `${by.simbol} (${by.satuan})`,
     });
 
-    const kelasPilih = 'min-h-11 w-full px-3 rounded-base border-2 border-border bg-secondary-background text-sm font-semibold text-foreground';
+    const kelasPilih = 'isian min-h-11 w-full px-4 text-sm font-semibold text-foreground';
 
     return (
         <Panel
@@ -196,7 +196,7 @@ export default function SelidikiHubungan({ bebas, terikat, tetap = [], percobaan
                 <button
                     type="button"
                     onClick={onHapus}
-                    className="inline-flex items-center gap-1.5 min-h-9 px-2.5 rounded-base border-2 border-border bg-secondary-background text-xs font-bold text-foreground hover:bg-main transition-colors"
+                    className="inline-flex items-center gap-1.5 min-h-9 px-3 rounded-full bg-background text-xs font-bold text-foreground hover:bg-main transition-colors"
                 >
                     <IconTrash size={14} stroke={2.5} aria-hidden="true" />
                     Hapus data
@@ -219,7 +219,7 @@ export default function SelidikiHubungan({ bebas, terikat, tetap = [], percobaan
             </div>
 
             {titik.length === 0 ? (
-                <div className="border-2 border-dashed border-border rounded-base bg-background px-4 py-8 text-center">
+                <div className="border-2 border-dashed border-border-kuat/40 rounded-[20px] bg-background px-4 py-8 text-center">
                     <p className="text-sm font-semibold text-foreground">Belum ada titik data.</p>
                     <p className="text-sm text-muted mt-1">
                         {ajakan ?? `Jalankan satu percobaan, lalu ubah ${bx.label} saja dan jalankan lagi. Tiap percobaan jadi satu titik di grafik ini.`}
@@ -240,12 +240,12 @@ export default function SelidikiHubungan({ bebas, terikat, tetap = [], percobaan
                     )}
                     <div aria-live="polite" className="mt-3">
                         {kesimpulan ? (
-                            <div className="flex items-start gap-3 border-2 border-border rounded-base bg-main px-3 py-2.5">
+                            <div className="flex items-start gap-3 rounded-2xl bg-main px-3 py-2.5">
                                 <span className="mt-0.5 shrink-0 text-foreground">{IKON_ARAH[kesimpulan.arah]}</span>
                                 <p className="text-sm font-semibold text-foreground">{kesimpulan.teks}</p>
                             </div>
                         ) : (
-                            <p className="text-sm text-muted border-2 border-border rounded-base bg-background px-3 py-2.5">
+                            <p className="text-sm text-muted rounded-2xl bg-background px-3 py-2.5">
                                 {titik.length === 1
                                     ? `Baru satu titik. Ubah ${bx.label} saja, lalu jalankan lagi.`
                                     : 'Dua titik belum cukup untuk melihat pola. Tambah satu percobaan lagi.'}

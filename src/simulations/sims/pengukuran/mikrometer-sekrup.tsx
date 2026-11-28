@@ -239,47 +239,162 @@ export default function MikrometerSekrup() {
 
     const gambar = (ctx: Ctx, w: number, h: number) => {
         const c = warnaSim();
-        const hAtas = Math.round(h * 0.4);
         const b = bukaan / 100;
 
-        /* Gambar utuh. Koordinat dunia dalam mm: muka landasan di x = 0, sumbu di y = 0. */
-        const ppmA = (w - 20) / 122;
-        const sumbu = Math.round(hAtas * 0.42);
-        const X = (mm: number) => 10 + (mm + 22) * ppmA;
-        const Y = (mm: number) => sumbu + mm * ppmA;
+        /* Gambar utuh, digambar dengan ukuran mikrometer 0–25 mm yang sebenarnya.
+           Koordinat dunia dalam mm: muka landasan di x = 0, sumbu poros di y = 0, y bertambah ke bawah.
+           Skala mendatar = skala tegak. */
+        const DUNIA_KIRI = -18;
+        const DUNIA_LEBAR = 146;  // sampai ujung pemutar saat rahang terbuka 25 mm
+        const DUNIA_ATAS = -12;   // tuas pengunci
+        const DUNIA_TINGGI = 44;  // sampai dasar bingkai
+        const ppmA = Math.min((w - 16) / DUNIA_LEBAR, (h - 200) / DUNIA_TINGGI);
+        const hAtas = Math.round(DUNIA_TINGGI * ppmA + 14);
+        const X = (mm: number) => 8 + (mm - DUNIA_KIRI) * ppmA;
+        const Y = (mm: number) => 8 + (mm - DUNIA_ATAS) * ppmA;
 
-        // Bingkai berbentuk U (oranye bergaris tepi gelap)
-        ctx.save();
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        const jalurBingkai = () => {
-            ctx.beginPath();
-            ctx.moveTo(X(-10), Y(-1));
-            ctx.lineTo(X(-10), Y(9));
-            ctx.quadraticCurveTo(X(-10), Y(18), X(0), Y(18));
-            ctx.lineTo(X(26), Y(18));
-            ctx.quadraticCurveTo(X(36), Y(18), X(36), Y(5));
+        const R_POROS = 3.2;       // Ø 6,35 mm
+        const R_SELUBUNG_LUAR = 4.8;
+        const R_SELUBUNG = 8.5;    // Ø 17 mm
+        const R_PEMUTAR = 6;
+        const UJUNG_BINGKAI = 38;  // poros keluar dari bingkai di sini
+        const NOL_SKALA = 40;      // garis 0 skala utama = tepi selubung saat rahang tertutup
+        const UJUNG_SELUBUNG_LUAR = 76;
+        const PANJANG_SELUBUNG = 42;
+        const PANJANG_PEMUTAR = 18;
+
+        const isiBentuk = (isi: string, tebal = 2) => {
+            ctx.fillStyle = isi;
+            ctx.fill();
+            ctx.lineWidth = tebal;
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = c.gelap;
+            ctx.stroke();
         };
-        jalurBingkai();
-        ctx.strokeStyle = c.gelap;
-        ctx.lineWidth = 7 * ppmA + 4;
-        ctx.stroke();
-        jalurBingkai();
-        ctx.strokeStyle = c.oranye;
-        ctx.lineWidth = 7 * ppmA;
-        ctx.stroke();
+
+        // Poros: dari muka ukur sampai masuk ke bingkai (sisanya tertutup bingkai)
+        kotak(ctx, X(b), Y(-R_POROS), (UJUNG_BINGKAI - b) * ppmA, R_POROS * 2 * ppmA, { isi: c.kisi, tebal: 2 });
+
+        // Bingkai C dari baja: lengan kiri berujung tonjolan bulat pemegang landasan,
+        // lengan kanan berupa blok pemegang poros dan selubung. Bawahnya melengkung tebal.
+        const PUSAT_TONJOLAN = -10; // pusat tonjolan landasan
+        const R_TONJOLAN = 6.5;
+        const MUKA_TONJOLAN = PUSAT_TONJOLAN + R_TONJOLAN; // landasan keluar dari sini
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(X(PUSAT_TONJOLAN), Y(0), R_TONJOLAN * ppmA, -Math.PI / 2, Math.PI, true);
+        ctx.lineTo(X(PUSAT_TONJOLAN - R_TONJOLAN), Y(14));
+        ctx.quadraticCurveTo(X(PUSAT_TONJOLAN - R_TONJOLAN), Y(31), X(4), Y(31));
+        ctx.lineTo(X(22), Y(31));
+        ctx.quadraticCurveTo(X(UJUNG_BINGKAI), Y(31), X(UJUNG_BINGKAI), Y(12));
+        ctx.lineTo(X(UJUNG_BINGKAI), Y(-6));
+        ctx.quadraticCurveTo(X(UJUNG_BINGKAI), Y(-8.5), X(UJUNG_BINGKAI - 2.5), Y(-8.5));
+        ctx.lineTo(X(28.5), Y(-8.5));
+        ctx.quadraticCurveTo(X(26), Y(-8.5), X(26), Y(-6));
+        ctx.lineTo(X(26), Y(5));
+        ctx.quadraticCurveTo(X(26), Y(17), X(14), Y(17));
+        ctx.lineTo(X(3), Y(17));
+        ctx.quadraticCurveTo(X(MUKA_TONJOLAN), Y(17), X(MUKA_TONJOLAN), Y(10));
+        ctx.lineTo(X(MUKA_TONJOLAN), Y(0));
+        ctx.arc(X(PUSAT_TONJOLAN), Y(0), R_TONJOLAN * ppmA, 0, -Math.PI / 2, true);
+        ctx.closePath();
+        isiBentuk(c.kisi, 2.5);
         ctx.restore();
 
-        // Landasan, poros, selubung luar (skala utama), selubung putar, dan pemutar (ratchet)
-        kotak(ctx, X(-9), Y(-3), 9 * ppmA, 6 * ppmA, { isi: c.kisi, tebal: 2 });
-        kotak(ctx, X(b), Y(-3), X(31) - X(b), 6 * ppmA, { isi: c.kisi, tebal: 2 });
-        kotak(ctx, X(31), Y(-4.5), 27 * ppmA, 9 * ppmA, { isi: c.krem, tebal: 2 });
-        garis(ctx, X(31), Y(0), X(33 + b), Y(0), { tebal: 1.5 });
-        const xSelubung = X(33 + b);
-        kotak(ctx, xSelubung, Y(-6.5), 28 * ppmA, 13 * ppmA, { isi: c.lime, tebal: 2 });
-        for (let i = 1; i < 6; i++) garis(ctx, xSelubung, Y(-6.5 + i * 13 / 6), xSelubung + 5 * ppmA, Y(-6.5 + i * 13 / 6), { tebal: 1 });
-        kotak(ctx, X(61 + b), Y(-4), 9 * ppmA, 8 * ppmA, { isi: c.kisi, tebal: 2 });
-        for (let mm = 63; mm < 70; mm += 2) garis(ctx, X(mm + b), Y(-4), X(mm + b), Y(4), { tebal: 1 });
+        // Pelat isolator panas di lengkung bawah bingkai, bertuliskan rentang dan ketelitian alat
+        ctx.save();
+        ctx.beginPath();
+        // Tepi dalamnya tetap di dalam badan bingkai: di bawah dasar celah (y = 17) dan di dalam kedua lengan
+        ctx.moveTo(X(PUSAT_TONJOLAN - 4), Y(8));
+        ctx.lineTo(X(PUSAT_TONJOLAN - 4), Y(14));
+        ctx.quadraticCurveTo(X(PUSAT_TONJOLAN - 4), Y(28.5), X(4), Y(28.5));
+        ctx.lineTo(X(20), Y(28.5));
+        ctx.quadraticCurveTo(X(UJUNG_BINGKAI - 2.5), Y(28.5), X(UJUNG_BINGKAI - 2.5), Y(14));
+        ctx.lineTo(X(UJUNG_BINGKAI - 2.5), Y(10));
+        ctx.lineTo(X(29.5), Y(10));
+        ctx.lineTo(X(29.5), Y(14));
+        ctx.quadraticCurveTo(X(29.5), Y(21.5), X(20), Y(21.5));
+        ctx.lineTo(X(4), Y(21.5));
+        ctx.quadraticCurveTo(X(PUSAT_TONJOLAN + 3.5), Y(21.5), X(PUSAT_TONJOLAN + 3.5), Y(14));
+        ctx.lineTo(X(PUSAT_TONJOLAN + 3.5), Y(8));
+        ctx.closePath();
+        isiBentuk(c.oranye, 2);
+        ctx.restore();
+        if (ppmA >= 3) {
+            label(ctx, '0–25 mm  0,01 mm', X(12), Y(24.3), { rata: 'center', ukuran: jepit(2.6 * ppmA, 8, 12), tebal: 700 });
+        }
+
+        // Cincin pengunci poros di atas blok kanan
+        kotak(ctx, X(29.5), Y(-11.5), 6 * ppmA, 3 * ppmA, { isi: c.kisi, tebal: 2 });
+        for (let k = 1; k < 4; k++) garis(ctx, X(29.5 + k * 1.5), Y(-11.5), X(29.5 + k * 1.5), Y(-8.5), { tebal: 1 });
+
+        // Landasan menonjol dari tonjolan lengan kiri
+        kotak(ctx, X(MUKA_TONJOLAN), Y(-R_POROS), -MUKA_TONJOLAN * ppmA, R_POROS * 2 * ppmA, { isi: c.kisi, tebal: 2 });
+
+        // Selubung luar: garis tengah, garis mm di atas dan setengah mm di bawah
+        kotak(ctx, X(UJUNG_BINGKAI), Y(-R_SELUBUNG_LUAR), (UJUNG_SELUBUNG_LUAR - UJUNG_BINGKAI) * ppmA, R_SELUBUNG_LUAR * 2 * ppmA, { isi: c.krem, tebal: 2 });
+        garis(ctx, X(UJUNG_BINGKAI + 1), Y(0), X(NOL_SKALA + b), Y(0), { tebal: 1.2 });
+        // Garis yang sudah tertutup selubung putar tidak digambar; angka 0, 5, 10, ... di atas garis mm
+        const ukAngkaA = jepit(2.4 * ppmA, 7, 12);
+        if (ppmA >= 2.5) {
+            for (let k = 0; k * 0.5 <= b + 1e-9; k++) {
+                const x = X(NOL_SKALA + k * 0.5);
+                const tiapLima = k % 10 === 0;
+                garis(ctx, x, Y(0), x, Y(k % 2 === 0 ? (tiapLima ? -2 : -1.5) : 1.5), { tebal: 1 });
+                if (tiapLima && ppmA >= 3) label(ctx, String(k / 2), x, Y(-2.2), { rata: 'center', dasar: 'bottom', ukuran: ukAngkaA, tebal: 600 });
+            }
+        }
+        // Cincin di pangkal selubung luar, tempat selubung masuk ke bingkai
+        kotak(ctx, X(UJUNG_BINGKAI), Y(-R_SELUBUNG_LUAR - 0.8), 1.5 * ppmA, (R_SELUBUNG_LUAR + 0.8) * 2 * ppmA, { isi: c.kisi, tebal: 2 });
+
+        // Selubung putar: ujung kiri miring (tempat skala putar), lalu bagian bergerigi untuk dipegang
+        const xs = NOL_SKALA + b;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(X(xs), Y(-R_SELUBUNG_LUAR - 0.6));
+        ctx.lineTo(X(xs + 4), Y(-R_SELUBUNG));
+        ctx.lineTo(X(xs + PANJANG_SELUBUNG), Y(-R_SELUBUNG));
+        ctx.lineTo(X(xs + PANJANG_SELUBUNG), Y(R_SELUBUNG));
+        ctx.lineTo(X(xs + 4), Y(R_SELUBUNG));
+        ctx.lineTo(X(xs), Y(R_SELUBUNG_LUAR + 0.6));
+        ctx.closePath();
+        isiBentuk(c.lime);
+        ctx.restore();
+        garis(ctx, X(xs + 4), Y(-R_SELUBUNG), X(xs + 4), Y(R_SELUBUNG), { tebal: 1.5 });
+        // Skala putar di keliling selubung, ikut berputar seperti di perbesaran:
+        // skala yang segaris dengan garis tengah selubung luar = bacaan n
+        for (let j = 0; j < SKALA_SELUBUNG; j++) {
+            let sudut = ((j - baca.n) * 2 * Math.PI) / SKALA_SELUBUNG;
+            sudut = Math.atan2(Math.sin(sudut), Math.cos(sudut));
+            const kos = Math.cos(sudut);
+            if (kos < 0.15) continue;
+            const y = Y(-R_SELUBUNG * 0.92 * Math.sin(sudut));
+            const besar = j % 5 === 0;
+            garis(ctx, X(xs + 4), y, X(xs + (besar ? 7 : 5.8)), y, { tebal: 1 });
+            if (besar && kos > 0.5 && ppmA >= 3.5) {
+                label(ctx, String(j), X(xs + 7.6), y, { ukuran: Math.max(7, ukAngkaA * 0.85 * kos), tebal: 700 });
+            }
+        }
+        const awalGerigi = xs + PANJANG_SELUBUNG - 15;
+        kotak(ctx, X(awalGerigi), Y(-R_SELUBUNG), 15 * ppmA, R_SELUBUNG * 2 * ppmA, { isi: c.lime, tebal: 2 });
+        for (let mm = awalGerigi + 1.5; mm < xs + PANJANG_SELUBUNG; mm += 1.5) {
+            garis(ctx, X(mm), Y(-R_SELUBUNG), X(mm), Y(R_SELUBUNG), { tebal: 1 });
+        }
+
+        // Pemutar (ratchet) di ujung kanan
+        const xp = xs + PANJANG_SELUBUNG;
+        kotak(ctx, X(xp), Y(-R_PEMUTAR), (PANJANG_PEMUTAR - 3) * ppmA, R_PEMUTAR * 2 * ppmA, { isi: c.kisi, tebal: 2 });
+        for (let mm = xp + 2; mm < xp + PANJANG_PEMUTAR - 4; mm += 1.5) {
+            garis(ctx, X(mm), Y(-R_PEMUTAR), X(mm), Y(R_PEMUTAR), { tebal: 1 });
+        }
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(X(xp + PANJANG_PEMUTAR - 3), Y(-R_PEMUTAR));
+        ctx.quadraticCurveTo(X(xp + PANJANG_PEMUTAR), Y(-R_PEMUTAR), X(xp + PANJANG_PEMUTAR), Y(0));
+        ctx.quadraticCurveTo(X(xp + PANJANG_PEMUTAR), Y(R_PEMUTAR), X(xp + PANJANG_PEMUTAR - 3), Y(R_PEMUTAR));
+        ctx.closePath();
+        isiBentuk(c.kisi);
+        ctx.restore();
 
         // Benda di antara landasan dan poros
         if (mode === 'ukur') {
@@ -291,8 +406,9 @@ export default function MikrometerSekrup() {
                 const tinggi = benda === 'kertas' ? 22 : 16;
                 kotak(ctx, X(0), Y(-tinggi / 2), Math.max(2, u * ppmA), tinggi * ppmA, { isi, tebal: 1.5 });
             }
-            const teks = menjepit ? 'poros menjepit benda' : 'putar selubung sampai poros menyentuh benda';
-            label(ctx, teks, X(-12), Y(-11), { ukuran: 11, tebal: 600, latar: menjepit ? c.lime : undefined, bingkai: menjepit });
+            // Di ruang kosong di bawah selubung, kanan bingkai
+            const teks = menjepit ? 'poros menjepit benda' : 'poros belum menjepit';
+            label(ctx, teks, X(UJUNG_BINGKAI + 4), Y(20), { ukuran: 11, tebal: 600, latar: menjepit ? c.lime : undefined, bingkai: menjepit });
         }
 
         /* Perbesaran: skala utama di selubung luar dan skala putar di selubung */

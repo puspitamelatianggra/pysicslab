@@ -23,6 +23,6 @@ export interface Material {
   title: string;
   description: string;
   icon: string;
-  color: string; // kelas warna latar ikon (datar, tanpa gradien), biasanya "bg-main" (warna utama lime)
+  color: string; // kelas warna latar ikon (datar, tanpa gradien), misalnya "bg-main", "bg-mustard", "bg-mint", "bg-accent", "bg-cobalt-soft"
   chapters: Chapter[];
 }

@@ -23,6 +23,7 @@
    ├── listrik-magnet/
    │   ├── medan-listrik.tsx             (Bab 2-1)
    │   ├── rangkaian-seri-paralel.tsx    (Bab 2-2)
+   │   ├── rangkai-multimeter.tsx        (Bab 2-2)
    │   └── induksi-faraday.tsx           (Bab 2-4)
    ├── fisika-atom/
    │   ├── atom-bohr.tsx                 (Bab 5-1)
@@ -202,6 +203,15 @@ export const labSims: LabSim[] = [
         chapterIds: ['2-2'],
         siap: true,
         komponen: lazy(() => import('./sims/listrik-magnet/rangkaian-seri-paralel')),
+    },
+    {
+        slug: 'rangkai-multimeter',
+        judul: 'Merangkai Listrik dan Multimeter Analog',
+        deskripsi: 'Rangkai sendiri baterai, kabel, lampu, resistor, dan sakelar memakai simbolnya. Lalu ukur tegangan, arus, dan hambatan dengan multimeter analog dan baca jarumnya.',
+        bidang: 'listrik-magnet',
+        chapterIds: ['2-2'],
+        siap: true,
+        komponen: lazy(() => import('./sims/listrik-magnet/rangkai-multimeter')),
     },
     {
         slug: 'induksi-faraday',

@@ -15,7 +15,7 @@ class BatasGalat extends Component<{ children: ReactNode }, { galat: boolean }> 
     render() {
         if (!this.state.galat) return this.props.children;
         return (
-            <div role="alert" className="border-2 border-border rounded-base bg-accent-soft px-6 py-10 text-center">
+            <div role="alert" className="rounded-base bg-accent-soft px-6 py-10 text-center">
                 <p className="font-display text-xl font-bold text-foreground">Simulasi gagal dimuat.</p>
                 <p className="text-sm text-foreground mt-2">
                     Biasanya ini karena sambungan internet terputus saat simulasi diunduh. Periksa sambunganmu, lalu muat ulang.
@@ -23,7 +23,7 @@ class BatasGalat extends Component<{ children: ReactNode }, { galat: boolean }> 
                 <button
                     type="button"
                     onClick={() => window.location.reload()}
-                    className="mt-5 min-h-11 px-5 rounded-base bg-accent text-foreground font-bold border-2 border-border shadow-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
+                    className="mt-5 min-h-11 px-5 rounded-base bg-accent text-foreground font-bold shadow-shadow-sm hover:-translate-y-1 hover:shadow-shadow transition-all"
                 >
                     Muat ulang halaman
                 </button>
@@ -88,7 +88,7 @@ export default function LabSimulasi() {
                 <BatasGalat>
                     <Suspense
                         fallback={
-                            <div role="status" className="border-2 border-border rounded-base bg-secondary-background px-6 py-16 text-center">
+                            <div role="status" className="rounded-base bg-secondary-background px-6 py-16 text-center">
                                 <p className="font-display text-lg font-bold text-foreground">Memuat simulasi {sim.judul}…</p>
                             </div>
                         }
@@ -98,14 +98,14 @@ export default function LabSimulasi() {
                 </BatasGalat>
 
                 {babTerkait.length > 0 && (
-                    <aside className="mt-8 border-t-2 border-border pt-5" aria-labelledby="judul-bab-terkait">
+                    <aside className="mt-8 border-t-2 border-background pt-5" aria-labelledby="judul-bab-terkait">
                         <h2 id="judul-bab-terkait" className="text-base font-bold text-foreground mb-3">Baca materinya</h2>
                         <ul className="flex flex-wrap gap-3">
                             {babTerkait.map((b) => (
                                 <li key={b.id}>
                                     <Link
                                         to={`/materials/physics/${b.materialId}?bab=${b.id}`}
-                                        className="inline-flex items-center gap-2 min-h-11 px-4 rounded-base bg-secondary-background border-2 border-border text-sm font-semibold text-foreground shadow-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
+                                        className="inline-flex items-center gap-2 min-h-11 px-4 rounded-base bg-secondary-background text-sm font-semibold text-foreground shadow-shadow-sm hover:-translate-y-1 hover:shadow-shadow transition-all"
                                     >
                                         <BookOpen size={16} aria-hidden="true" />
                                         {b.judul}

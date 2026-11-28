@@ -1,28 +1,42 @@
 @import "tailwindcss";
 
-/* Token warna mengikuti sistem neobrutalism.dev/styling, jadi komponen dari sana bisa langsung dipakai.
-   Dua warna identitas: lime (--main) dan oranye (--accent). Teks di atas keduanya selalu gelap (--foreground),
-   karena teks putih di atas oranye dan teks oranye di atas cream/putih tidak lolos kontras WCAG.
-   Dark mode nanti cukup menambah blok .dark { ... } dengan nilai yang sama namanya. */
-:root {
-    --background: #FFF7ED;
-    --secondary-background: #FFFFFF;
-    --foreground: #1A1A1A;
-    --main: #C5FA00;
-    --main-foreground: #1A1A1A;
-    --border: #1A1A1A;
-    --ring: #1A1A1A;
-    --overlay: rgb(0 0 0 / 0.8);
-    --shadow: 4px 4px 0px 0px var(--border);
+/* Gaya "kolase stiker": latar abu es, blok warna cerah datar, sudut bulat besar, bayangan lembut.
+   Nama token tetap sama seperti sebelumnya (main, accent, dst.), hanya nilainya yang berganti,
+   jadi kelas Tailwind lama (bg-main, bg-accent, shadow-shadow, rounded-base) otomatis ikut.
 
-    /* Tambahan Fermions+ */
-    --accent: #FF6B00;
-    --accent-soft: #FFE8D6;
-    --muted: #475569;
+   Aturan kontras teks:
+   - Teks PUTIH di atas cobalt dan berry.
+   - Teks GELAP (--foreground) di atas lime, mustard, mint, putih, dan latar.
+   - Coral: teks gelap untuk teks biasa; teks putih hanya untuk teks besar tebal (24px ke atas),
+     karena putih di atas coral cuma sekitar 3,3:1.
+   Dark mode nanti cukup menambah blok .dark { ... } dengan nama token yang sama. */
+:root {
+    --background: #EDF1F5;
+    --secondary-background: #FFFFFF;
+    --foreground: #111827;
+    --main: #B8F300;
+    --main-foreground: #111827;
+    /* Garis tipis transparan: stiker tidak memakai garis hitam tebal */
+    --border: rgb(17 24 39 / 0.12);
+    /* Garis untuk kolom isian (harus tetap terlihat jelas, minimal 3:1) */
+    --border-kuat: #6B7280;
+    --ring: #1D5CE5;
+    --overlay: rgb(17 24 39 / 0.6);
+    --shadow: 0 2px 0 rgb(17 24 39 / 0.06), 0 12px 24px -8px rgb(17 24 39 / 0.22);
+
+    /* Warna aksen stiker */
+    --accent: #FF4D2D;      /* coral */
+    --accent-soft: #FFE1DA;
+    --cobalt: #1D5CE5;
+    --cobalt-soft: #DCE7FC;
+    --mustard: #FCD227;
+    --berry: #6E3572;
+    --mint: #38D39F;
+    --muted: #4B5563;
 
     /* Khusus panggung simulasi (src/simulations): biru = dingin / muatan negatif, abu = garis kisi */
-    --sim-biru: #2563EB;
-    --sim-abu: #DDD8CF;
+    --sim-biru: #1D5CE5;
+    --sim-abu: #D5DCE4;
 }
 
 @theme inline {
@@ -36,24 +50,32 @@
     --color-overlay: var(--overlay);
     --color-accent: var(--accent);
     --color-accent-soft: var(--accent-soft);
+    --color-cobalt: var(--cobalt);
+    --color-cobalt-soft: var(--cobalt-soft);
+    --color-mustard: var(--mustard);
+    --color-berry: var(--berry);
+    --color-mint: var(--mint);
     --color-muted: var(--muted);
+    --color-border-kuat: var(--border-kuat);
     --color-sim-biru: var(--sim-biru);
     --color-sim-abu: var(--sim-abu);
 
-    --spacing-boxShadowX: 4px;
-    --spacing-boxShadowY: 4px;
-    --spacing-reverseBoxShadowX: -4px;
-    --spacing-reverseBoxShadowY: -4px;
-    --radius-base: 5px;
+    --radius-base: 24px;
+    --radius-pill: 9999px;
     --shadow-shadow: var(--shadow);
-    --shadow-shadow-sm: 2px 2px 0 0 var(--border);
+    --shadow-shadow-sm: 0 1px 0 rgb(17 24 39 / 0.06), 0 6px 12px -6px rgb(17 24 39 / 0.2);
+    --shadow-shadow-lg: 0 2px 0 rgb(17 24 39 / 0.06), 0 22px 36px -12px rgb(17 24 39 / 0.3);
 
-    /* font-base / font-heading = ketebalan (seperti neobrutalism.dev);
-       font-display = keluarga font judul (Space Grotesk) */
+    /* Transisi default memantul seperti pegas (gaya stiker) */
+    --ease-pegas: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --default-transition-duration: 250ms;
+    --default-transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* font-base / font-heading = ketebalan; font-display = keluarga font judul */
     --font-weight-base: 500;
-    --font-weight-heading: 700;
+    --font-weight-heading: 800;
     --font-sans: 'Plus Jakarta Sans', sans-serif;
-    --font-display: 'Space Grotesk', sans-serif;
+    --font-display: 'Plus Jakarta Sans', sans-serif;
 }
 
 /* Base Styles */
@@ -74,89 +96,146 @@ h5,
 h6 {
     font-family: var(--font-display);
     font-weight: var(--font-weight-heading);
+    letter-spacing: -0.03em;
+}
+
+/* Halaman tidak boleh bergeser ke samping karena stiker miring */
+html,
+body {
+    overflow-x: clip;
 }
 
 /* Garis fokus jelas untuk pengguna keyboard */
 :focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 3px solid var(--ring);
     outline-offset: 2px;
 }
 
-/* Neo-Brutalism Components */
-.nb-border {
-    border: 2px solid var(--border);
-}
+/* ============ KOMPONEN STIKER ============
+   Ditaruh di @layer components supaya kelas utilitas Tailwind tetap bisa menimpanya. */
+@layer components {
 
-.nb-shadow {
-    box-shadow: var(--shadow);
-}
+    /* Kartu stiker dasar: sudut bulat besar dan bayangan lembut */
+    .stiker {
+        border-radius: var(--radius-base);
+        box-shadow: var(--shadow);
+        transition: rotate 300ms var(--ease-pegas), translate 300ms var(--ease-pegas),
+            scale 300ms var(--ease-pegas), box-shadow 300ms ease;
+    }
 
-.nb-shadow-sm {
-    box-shadow: 2px 2px 0 0 var(--border);
-}
+    /* Isi wadah ini dimiringkan bergantian sedikit, lalu lurus dan terangkat saat disorot.
+       Di layar kecil kemiringan dimatikan agar tidak menabrak teks. */
+    .stiker-goyang > * {
+        transition: rotate 300ms var(--ease-pegas), translate 300ms var(--ease-pegas),
+            scale 300ms var(--ease-pegas), box-shadow 300ms ease;
+    }
 
-.nb-radius {
-    border-radius: var(--radius-base);
-}
+    @media (min-width: 640px) {
+        .stiker-goyang > :nth-child(3n + 1) { rotate: -2deg; }
+        .stiker-goyang > :nth-child(3n + 2) { rotate: 1.5deg; }
+        .stiker-goyang > :nth-child(3n + 3) { rotate: -1deg; }
+    }
 
-.nb-hover {
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
+    .stiker-goyang > a:hover,
+    .stiker-goyang > button:hover,
+    .stiker-goyang > .bisa-disorot:hover {
+        rotate: 0deg;
+        translate: 0 -4px;
+        scale: 1.03;
+        box-shadow: var(--shadow-shadow-lg);
+    }
 
-.nb-hover:hover {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 0 var(--border);
-}
+    /* Stiker hiasan di hero beranda. Kemiringan diatur lewat --miring (misalnya style={{ '--miring': '8deg' }}).
+       Di bawah xl stiker mengalir dalam grid dan hanya dimiringkan seperempatnya, jadi tidak saling tumpuk. */
+    .stiker-lepas {
+        --miring: 0deg;
+        rotate: calc(var(--miring) / 4);
+        transition: rotate 400ms var(--ease-pegas), scale 400ms var(--ease-pegas);
+    }
 
-.nb-button {
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
-    box-shadow: var(--shadow);
-    font-weight: 600;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-    cursor: pointer;
-}
+    @media (min-width: 1280px) {
+        .stiker-lepas {
+            rotate: var(--miring);
+        }
+    }
 
-.nb-button:hover {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 0 var(--border);
-}
+    .stiker-lepas:hover {
+        rotate: 0deg;
+        scale: 1.04;
+    }
 
-.nb-button:active {
-    transform: translate(4px, 4px);
-    box-shadow: none;
-}
+    /* Bentuk bintang bergerigi untuk lencana XP */
+    .bintang {
+        clip-path: polygon(50% 0%, 59% 12%, 73% 5%, 76% 20%, 91% 18%, 87% 33%, 100% 40%, 90% 52%,
+                100% 63%, 86% 69%, 89% 84%, 74% 82%, 70% 96%, 57% 89%, 50% 100%, 43% 89%, 30% 96%,
+                26% 82%, 11% 84%, 14% 69%, 0% 63%, 10% 52%, 0% 40%, 13% 33%, 9% 18%, 24% 20%, 27% 5%, 41% 12%);
+    }
 
-.nb-card {
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
-    box-shadow: var(--shadow);
-    background: var(--secondary-background);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
+    /* Tombol dan isian berbentuk pil */
+    .pil {
+        border-radius: var(--radius-pill);
+    }
 
-.nb-card:hover {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 0 var(--border);
-}
+    /* Kolom isian: putih, garis cukup gelap agar batasnya jelas */
+    .isian {
+        background: var(--secondary-background);
+        border: 2px solid var(--border-kuat);
+        border-radius: var(--radius-pill);
+        color: var(--foreground);
+    }
 
-.nb-input {
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
-    padding: 12px 16px;
-    background: var(--secondary-background);
-    transition: box-shadow 0.15s ease;
-}
+    .isian:focus {
+        outline: none;
+        border-color: var(--cobalt);
+        box-shadow: 0 0 0 4px var(--cobalt-soft);
+    }
 
-.nb-input:focus {
-    outline: none;
-    box-shadow: var(--shadow);
+    /* Nama lama tetap ada supaya komponen lama tidak rusak */
+    .nb-border { border: 2px solid var(--border); }
+    .nb-shadow { box-shadow: var(--shadow); }
+    .nb-shadow-sm { box-shadow: var(--shadow-shadow-sm); }
+    .nb-radius { border-radius: var(--radius-base); }
+    .nb-hover { transition: translate 300ms var(--ease-pegas), box-shadow 300ms ease; }
+    .nb-hover:hover { translate: 0 -3px; box-shadow: var(--shadow-shadow-lg); }
+
+    .nb-button {
+        border-radius: var(--radius-pill);
+        box-shadow: var(--shadow);
+        font-weight: 700;
+        transition: translate 300ms var(--ease-pegas), box-shadow 300ms ease;
+        cursor: pointer;
+    }
+
+    .nb-button:hover { translate: 0 -3px; box-shadow: var(--shadow-shadow-lg); }
+    .nb-button:active { translate: 0 1px; box-shadow: var(--shadow-shadow-sm); }
+
+    .nb-card {
+        border-radius: var(--radius-base);
+        box-shadow: var(--shadow);
+        background: var(--secondary-background);
+        transition: translate 300ms var(--ease-pegas), box-shadow 300ms ease;
+    }
+
+    .nb-card:hover { translate: 0 -3px; box-shadow: var(--shadow-shadow-lg); }
+
+    .nb-input {
+        border: 2px solid var(--border-kuat);
+        border-radius: var(--radius-pill);
+        padding: 12px 20px;
+        background: var(--secondary-background);
+    }
+
+    .nb-input:focus {
+        outline: none;
+        border-color: var(--cobalt);
+        box-shadow: 0 0 0 4px var(--cobalt-soft);
+    }
 }
 
 /* Scrollbar */
 * {
     scrollbar-width: thin;
-    scrollbar-color: var(--accent) var(--background);
+    scrollbar-color: #9CA3AF var(--background);
 }
 
 *::-webkit-scrollbar {
@@ -169,8 +248,8 @@ h6 {
 }
 
 *::-webkit-scrollbar-thumb {
-    background: var(--accent);
-    border-radius: 4px;
+    background: #9CA3AF;
+    border-radius: 9999px;
 }
 
 /* Kurangi animasi bagi pengguna yang memilih "reduce motion" di sistemnya */
@@ -202,7 +281,7 @@ button:disabled,
 
 /* ============ SIMULASI (src/simulations) ============ */
 
-/* Slider pengatur besaran: rel tebal bergaris gelap, tombol geser kotak oranye */
+/* Slider pengatur besaran: rel pil, tombol geser bulat cobalt */
 .sim-slider {
     appearance: none;
     -webkit-appearance: none;
@@ -215,46 +294,43 @@ button:disabled,
 
 .sim-slider::-webkit-slider-runnable-track {
     height: 10px;
-    background: var(--background);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
+    background: #D5DCE4;
+    border-radius: 9999px;
 }
 
 .sim-slider::-moz-range-track {
-    height: 6px;
-    background: var(--background);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
+    height: 10px;
+    background: #D5DCE4;
+    border-radius: 9999px;
 }
 
 .sim-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 22px;
+    width: 26px;
     height: 26px;
-    margin-top: -10px;
-    background: var(--accent);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
-    box-shadow: 2px 2px 0 0 var(--border);
+    margin-top: -8px;
+    background: var(--cobalt);
+    border: 4px solid #FFFFFF;
+    border-radius: 9999px;
+    box-shadow: 0 2px 6px rgb(17 24 39 / 0.35);
+    transition: scale 200ms var(--ease-pegas);
 }
 
 .sim-slider::-moz-range-thumb {
     width: 18px;
-    height: 22px;
-    background: var(--accent);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
-    box-shadow: 2px 2px 0 0 var(--border);
+    height: 18px;
+    background: var(--cobalt);
+    border: 4px solid #FFFFFF;
+    border-radius: 9999px;
+    box-shadow: 0 2px 6px rgb(17 24 39 / 0.35);
 }
 
 .sim-slider:active::-webkit-slider-thumb {
-    box-shadow: none;
-    transform: translate(2px, 2px);
+    scale: 1.15;
 }
 
 .sim-slider:active::-moz-range-thumb {
-    box-shadow: none;
-    transform: translate(2px, 2px);
+    scale: 1.15;
 }
 
 .sim-slider:disabled {
@@ -311,9 +387,9 @@ button:disabled,
 
 /* Header Materi */
 .materi-header {
-    background: var(--background);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
+    background: var(--cobalt);
+    color: #FFFFFF;
+    border-radius: 28px;
     box-shadow: var(--shadow);
     padding: 1.75rem 1.5rem;
     margin-bottom: 2.5rem;
@@ -321,31 +397,32 @@ button:disabled,
 
 .materi-header .mapel {
     display: inline-block;
-    background: var(--foreground);
-    color: var(--main);
+    background: var(--main);
+    color: var(--main-foreground);
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 0.85rem;
-    padding: 0.15rem 0.65rem;
-    border-radius: var(--radius-base);
+    padding: 0.2rem 0.85rem;
+    border-radius: 9999px;
     margin-bottom: 0.9rem;
 }
 
-.materi-header h1 {
+.materi-content .materi-header h1 {
+    color: #FFFFFF;
     font-size: clamp(1.9rem, 5vw, 2.75rem);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     margin-bottom: 0.75rem;
 }
 
-.materi-header p {
-    color: var(--foreground);
+.materi-content .materi-header p {
+    color: #FFFFFF;
 }
 
 /* Daftar Isi */
 .materi-content .daftar-isi {
     background: var(--secondary-background);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
+    box-shadow: var(--shadow);
+    border-radius: 20px;
     padding: 1.25rem 1.5rem;
     margin-bottom: 3rem;
 }
@@ -393,11 +470,9 @@ button:disabled,
     height: 2.6rem;
     display: grid;
     place-items: center;
-    background: var(--accent);
-    color: var(--foreground);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
-    box-shadow: 2px 2px 0 0 var(--border);
+    background: var(--cobalt);
+    color: #FFFFFF;
+    border-radius: 9999px;
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 1.3rem;
@@ -415,7 +490,7 @@ button:disabled,
 .materi-content .sub h3 {
     font-size: 1.2rem;
     display: inline-block;
-    border-bottom: 4px solid var(--main);
+    border-bottom: 6px solid var(--main);
     padding-bottom: 0.1rem;
     margin-bottom: 1rem;
 }
@@ -428,8 +503,8 @@ button:disabled,
 /* Kartu Definisi */
 .materi-content .kartu {
     background: var(--secondary-background);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
+    box-shadow: var(--shadow-shadow-sm);
+    border-radius: 20px;
     padding: 1.1rem 1.25rem;
     margin-bottom: 1.25rem;
 }
@@ -437,12 +512,11 @@ button:disabled,
 .materi-content .kartu .istilah {
     display: inline-block;
     background: var(--main);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
+    border-radius: 9999px;
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 1.05rem;
-    padding: 0 0.6rem;
+    padding: 0.05rem 0.75rem;
     margin-bottom: 0.6rem;
     color: var(--main-foreground);
 }
@@ -451,9 +525,8 @@ button:disabled,
     float: right;
     font-size: 0.85rem;
     font-weight: 700;
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
-    padding: 0 0.5rem;
+    border-radius: 9999px;
+    padding: 0.05rem 0.65rem;
     background: var(--background);
     color: var(--foreground);
 }
@@ -484,7 +557,7 @@ button:disabled,
     width: 0.6rem;
     height: 0.6rem;
     background: var(--accent);
-    border: 2px solid var(--border);
+    border-radius: 9999px;
 }
 
 /* Daftar Bernomor */
@@ -512,8 +585,7 @@ button:disabled,
     display: grid;
     place-items: center;
     background: var(--main);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
+    border-radius: 9999px;
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 0.95rem;
@@ -523,19 +595,18 @@ button:disabled,
 /* Kotak Rumus (elemen kunci: satu-satunya kotak isi yang diberi bayangan) */
 .materi-content .rumus {
     background: var(--secondary-background);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
+    border-radius: 20px;
     box-shadow: var(--shadow);
     margin: 1.5rem 0;
     overflow: hidden;
 }
 
 .materi-content .rumus-judul {
-    background: var(--foreground);
-    color: var(--main);
+    background: var(--main);
+    color: var(--main-foreground);
     font-family: var(--font-display);
-    font-weight: 700;
-    padding: 0.4rem 1rem;
+    font-weight: 800;
+    padding: 0.55rem 1.1rem;
 }
 
 .materi-content .rumus-isi {
@@ -589,9 +660,8 @@ button:disabled,
 
 .materi-content .keterangan dt {
     background: var(--main);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
-    padding: 0 0.55rem;
+    border-radius: 9999px;
+    padding: 0 0.65rem;
     font-weight: 700;
     text-align: center;
     min-width: 2.6rem;
@@ -609,11 +679,10 @@ button:disabled,
     white-space: nowrap;
 }
 
-/* Kotak Catatan (peringatan): oranye penuh, teks tetap gelap agar kontras cukup */
+/* Kotak Catatan (peringatan): mustard penuh dengan teks gelap */
 .materi-content .catatan {
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
-    background: var(--accent);
+    border-radius: 20px;
+    background: var(--mustard);
     color: var(--foreground);
     padding: 1rem 1.25rem;
     margin: 1.5rem 0;
@@ -627,14 +696,14 @@ button:disabled,
 }
 
 .materi-content .catatan.info {
-    background: var(--background);
+    background: var(--cobalt-soft);
 }
 
 /* Tabel */
 .materi-content .tabel-wrap {
     overflow-x: auto;
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
+    box-shadow: var(--shadow-shadow-sm);
+    border-radius: 20px;
     background: var(--secondary-background);
     margin: 1.25rem 0;
 }
@@ -659,8 +728,8 @@ button:disabled,
 }
 
 .materi-content th {
-    background: var(--foreground);
-    color: var(--main);
+    background: var(--cobalt);
+    color: #FFFFFF;
     font-family: var(--font-display);
 }
 
@@ -697,9 +766,8 @@ button:disabled,
 
 /* Ringkasan (penutup bab: diberi bayangan sebagai elemen kunci) */
 .materi-content .ringkasan {
-    background: var(--background);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
+    background: var(--main);
+    border-radius: 28px;
     box-shadow: var(--shadow);
     padding: 1.5rem;
 }
@@ -712,8 +780,8 @@ button:disabled,
 /* Gambar / Grafik: latar selalu putih, karena SVG bergaris gelap tanpa latar sendiri */
 .materi-content .gambar {
     margin: 1.5rem 0;
-    border: 2px solid var(--border);
-    border-radius: var(--radius-base);
+    box-shadow: var(--shadow-shadow-sm);
+    border-radius: 20px;
     background: #FFFFFF;
     overflow: hidden;
 }

@@ -117,7 +117,7 @@ export const physicsMaterials: Material[] = [
     title: "Listrik & Magnet",
     description: "Pelajari listrik statis, rangkaian arus searah, medan magnet, induksi elektromagnetik, dan listrik arus bolak-balik.",
     icon: "⚡",
-    color: "bg-main",
+    color: "bg-mustard",
     chapters: [
       listrikStatis,
       rangkaianArusSearah,
@@ -131,7 +131,7 @@ export const physicsMaterials: Material[] = [
     title: "Termodinamika",
     description: "Pelajari suhu, pemuaian, kalor, perpindahan kalor, teori kinetik gas, dan hukum termodinamika pada mesin kalor.",
     icon: "🌡️",
-    color: "bg-main",
+    color: "bg-mint",
     chapters: [
       suhuPemuaian,
       kalorPerubahanWujud,
@@ -145,7 +145,7 @@ export const physicsMaterials: Material[] = [
     title: "Fisika Modern",
     description: "Pelajari teori relativitas khusus, radiasi benda hitam, dan gejala kuantum seperti efek fotolistrik dan gelombang de Broglie.",
     icon: "💡",
-    color: "bg-main",
+    color: "bg-accent",
     chapters: [
       relativitasKhusus,
       radiasiBendaHitam,
@@ -157,7 +157,7 @@ export const physicsMaterials: Material[] = [
     title: "Fisika Atom dan Inti",
     description: "Pelajari perkembangan model atom, spektrum hidrogen, inti atom, reaksi fisi dan fusi, serta radioaktivitas dan pemanfaatannya.",
     icon: "⚛️",
-    color: "bg-main",
+    color: "bg-cobalt-soft",
     chapters: [
       modelAtom,
       intiAtom,

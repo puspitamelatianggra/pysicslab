@@ -32,7 +32,7 @@ export default function Tantangan({ daftar, selesai }: TantanganProps) {
                     return (
                         <li key={d.id} className="flex items-start gap-3">
                             <span
-                                className={`mt-0.5 shrink-0 w-6 h-6 flex items-center justify-center rounded-base border-2 border-border font-display text-xs font-bold text-foreground ${beres ? 'bg-main' : 'bg-secondary-background'}`}
+                                className={`mt-0.5 shrink-0 w-6 h-6 flex items-center justify-center rounded-full font-display text-xs font-bold text-foreground ${beres ? 'bg-mint' : 'bg-background'}`}
                             >
                                 {beres ? <IconCheck size={15} stroke={3.5} aria-hidden="true" /> : i + 1}
                             </span>

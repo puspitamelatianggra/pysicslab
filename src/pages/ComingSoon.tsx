@@ -9,7 +9,7 @@ interface ComingSoonProps {
 export default function ComingSoon({ title, description }: ComingSoonProps) {
     return (
         <div className="min-h-[70vh] flex items-center justify-center p-4">
-            <div className="bg-secondary-background border-2 border-border rounded-base p-8 max-w-md w-full text-center shadow-shadow">
+            <div className="bg-secondary-background rounded-base p-8 max-w-md w-full text-center shadow-shadow">
                 <div className="text-6xl mb-4">🚧</div>
                 <h1 className="text-3xl font-bold text-foreground mb-4">
                     {title}
@@ -19,7 +19,7 @@ export default function ComingSoon({ title, description }: ComingSoonProps) {
                 </p>
                 <Link
                     to="/"
-                    className="block w-full py-4 bg-accent text-foreground font-bold border-2 border-border rounded-base shadow-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-shadow-sm transition-all"
+                    className="block w-full py-4 bg-accent text-foreground font-bold rounded-base shadow-shadow hover:-translate-y-1 hover:shadow-shadow-lg transition-all"
                 >
                     Kembali ke Beranda
                 </Link>

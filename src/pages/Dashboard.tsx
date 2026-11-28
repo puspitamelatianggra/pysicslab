@@ -136,7 +136,7 @@ export default function Dashboard() {
         return {
             name: m.title,
             progress: Math.round((done / m.chapters.length) * 100),
-            color: m.id === 1 ? '#C5FA00' : m.id === 2 ? '#FF6B00' : m.id === 3 ? '#ef4444' : m.id === 4 ? '#a855f7' : '#10b981'
+            color: m.id === 1 ? '#B8F300' : m.id === 2 ? '#FF4D2D' : m.id === 3 ? '#1D5CE5' : m.id === 4 ? '#6E3572' : '#38D39F'
         };
     });
 
@@ -178,7 +178,7 @@ export default function Dashboard() {
                     <div className="flex gap-2">
                         <Link
                             to="/leaderboard"
-                            className="px-4 py-2 rounded-base bg-accent text-foreground border-2 border-border text-sm font-bold hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-shadow-sm transition-all shadow-shadow flex items-center gap-2"
+                            className="px-4 py-2 rounded-base bg-accent text-foreground text-sm font-bold hover:-translate-y-1 hover:shadow-shadow-lg transition-all shadow-shadow flex items-center gap-2"
                         >
                             <Trophy size={16} strokeWidth={3} />
                             Lihat Peringkat
@@ -187,7 +187,7 @@ export default function Dashboard() {
                         {/* Reset hanya menghapus data lokal, jadi disembunyikan untuk akun cloud */}
                         {!isCloud && <button
                             onClick={handleReset}
-                            className="px-4 py-2 rounded-base bg-red-100 border-2 border-red-500 text-red-700 text-sm font-bold hover:bg-red-200 transition-colors shadow-shadow-sm"
+                            className="px-4 py-2 rounded-full bg-accent-soft text-foreground text-sm font-bold hover:bg-accent transition-colors shadow-shadow-sm"
                         >
                             Reset Progres
                         </button>}
@@ -198,7 +198,7 @@ export default function Dashboard() {
                 <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="mb-6 bg-main border-2 border-border rounded-base p-4 shadow-shadow-sm"
+                    className="mb-6 bg-main rounded-base p-4 shadow-shadow-sm"
                 >
                     <p className="text-sm text-foreground">
                         💡 <strong>Info:</strong> {isCloud
@@ -209,27 +209,27 @@ export default function Dashboard() {
                 </motion.div>
 
                 {/* Stats Cards */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div className="stiker-goyang grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                     {[
-                        { label: "Total XP", value: progress.xp.toString(), icon: Star, color: "bg-accent", textColor: "text-foreground" },
-                        { label: "Streak", value: progress.streak + " hari", icon: Flame, color: "bg-main", textColor: "text-foreground" },
-                        { label: "Kuis Selesai", value: progress.totalQuizzesTaken.toString(), icon: Target, color: "bg-secondary-background", textColor: "text-foreground" },
-                        { label: "Rata-rata Skor", value: avgScore + "%", icon: TrendingUp, color: "bg-accent", textColor: "text-foreground" },
+                        { label: "Total XP", value: progress.xp.toString(), icon: Star, color: "bg-mustard", textColor: "text-foreground" },
+                        { label: "Streak", value: progress.streak + " hari", icon: Flame, color: "bg-accent", textColor: "text-foreground" },
+                        { label: "Kuis Selesai", value: progress.totalQuizzesTaken.toString(), icon: Target, color: "bg-cobalt", textColor: "text-white" },
+                        { label: "Rata-rata Skor", value: avgScore + "%", icon: TrendingUp, color: "bg-mint", textColor: "text-foreground" },
                     ].map((stat, index) => (
                         <motion.div
                             key={stat.label}
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: index * 0.1 }}
-                            className={`${stat.color} border-2 border-border rounded-base p-5 shadow-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-shadow-sm transition-all`}
+                            className={`${stat.color} rounded-base p-5 shadow-shadow hover:-translate-y-1 hover:shadow-shadow-lg transition-all`}
                         >
-                            <div className="w-10 h-10 rounded-base bg-secondary-background border-2 border-border flex items-center justify-center mb-3 shadow-shadow-sm">
+                            <div className="w-10 h-10 rounded-full bg-secondary-background flex items-center justify-center mb-3">
                                 <stat.icon className="text-foreground" size={20} strokeWidth={3} />
                             </div>
-                            <p className={`font-display text-2xl font-bold ${stat.textColor} mb-1`}>
+                            <p className={`font-display text-3xl font-extrabold tracking-tight ${stat.textColor} mb-1`}>
                                 {stat.value}
                             </p>
-                            <p className="text-sm text-foreground">
+                            <p className={`text-sm font-semibold ${stat.textColor}`}>
                                 {stat.label}
                             </p>
                         </motion.div>
@@ -243,27 +243,27 @@ export default function Dashboard() {
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.3 }}
-                        className="bg-secondary-background border-2 border-border rounded-base p-6 shadow-shadow"
+                        className="bg-secondary-background rounded-base p-6 shadow-shadow"
                     >
                         <div className="flex items-center justify-between mb-6">
                             <h3 className="text-lg font-bold text-foreground">
                                 XP 7 Hari Terakhir
                             </h3>
-                            <span className="px-2 py-0.5 text-sm text-foreground font-bold bg-accent border-2 border-border rounded-base">
+                            <span className="px-2 py-0.5 text-sm text-foreground font-bold bg-accent rounded-base">
                                 Total: {progress.xp} XP
                             </span>
                         </div>
                         <ResponsiveContainer width="100%" height={200}>
                             <BarChart data={weeklyXP}>
-                                <CartesianGrid strokeDasharray="3 3" stroke="#1A1A1A" />
-                                <XAxis dataKey="day" stroke="#1A1A1A" />
-                                <YAxis stroke="#1A1A1A" />
+                                <CartesianGrid strokeDasharray="4 4" stroke="#D5DCE4" vertical={false} />
+                                <XAxis dataKey="day" stroke="#4B5563" />
+                                <YAxis stroke="#4B5563" />
                                 <Tooltip
-                                    contentStyle={{ backgroundColor: '#FFFFFF', border: '2px solid #1A1A1A', borderRadius: '8px' }}
-                                    labelStyle={{ color: '#1A1A1A' }}
+                                    contentStyle={{ backgroundColor: '#FFFFFF', border: 'none', borderRadius: '16px', boxShadow: '0 12px 24px -8px rgb(17 24 39 / 0.22)' }}
+                                    labelStyle={{ color: '#111827' }}
                                     formatter={(value: any) => [value + ' XP', 'XP']}
                                 />
-                                <Bar dataKey="xp" fill="#FF6B00" stroke="#1A1A1A" strokeWidth={2} radius={[4, 4, 0, 0]} />
+                                <Bar dataKey="xp" fill="#1D5CE5" radius={[10, 10, 0, 0]} />
                             </BarChart>
                         </ResponsiveContainer>
                         <p className="text-xs text-muted mt-2 text-center">
@@ -276,27 +276,27 @@ export default function Dashboard() {
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.4 }}
-                        className="bg-secondary-background border-2 border-border rounded-base p-6 shadow-shadow"
+                        className="bg-secondary-background rounded-base p-6 shadow-shadow"
                     >
                         <div className="flex items-center justify-between mb-6">
                             <h3 className="text-lg font-bold text-foreground">
                                 Skor Kuis
                             </h3>
-                            <span className="px-2 py-0.5 text-sm text-foreground font-bold bg-accent border-2 border-border rounded-base">
+                            <span className="px-2 py-0.5 text-sm text-foreground font-bold bg-accent rounded-base">
                                 Rata-rata: {avgScore}%
                             </span>
                         </div>
                         {quizScores.length > 0 ? (
                             <ResponsiveContainer width="100%" height={200}>
                                 <BarChart data={quizScores}>
-                                    <CartesianGrid strokeDasharray="3 3" stroke="#1A1A1A" />
-                                    <XAxis dataKey="quiz" stroke="#1A1A1A" />
-                                    <YAxis stroke="#1A1A1A" domain={[0, 100]} />
+                                    <CartesianGrid strokeDasharray="4 4" stroke="#D5DCE4" vertical={false} />
+                                    <XAxis dataKey="quiz" stroke="#4B5563" />
+                                    <YAxis stroke="#4B5563" domain={[0, 100]} />
                                     <Tooltip
-                                        contentStyle={{ backgroundColor: '#FFFFFF', border: '2px solid #1A1A1A', borderRadius: '8px' }}
-                                        labelStyle={{ color: '#1A1A1A' }}
+                                        contentStyle={{ backgroundColor: '#FFFFFF', border: 'none', borderRadius: '16px', boxShadow: '0 12px 24px -8px rgb(17 24 39 / 0.22)' }}
+                                        labelStyle={{ color: '#111827' }}
                                     />
-                                    <Bar dataKey="score" fill="#C5FA00" stroke="#1A1A1A" strokeWidth={2} radius={[4, 4, 0, 0]} />
+                                    <Bar dataKey="score" fill="#B8F300" radius={[10, 10, 0, 0]} />
                                 </BarChart>
                             </ResponsiveContainer>
                         ) : (
@@ -314,7 +314,7 @@ export default function Dashboard() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.5 }}
-                        className="bg-secondary-background border-2 border-border rounded-base p-6 shadow-shadow"
+                        className="bg-secondary-background rounded-base p-6 shadow-shadow"
                     >
                         <h3 className="text-lg font-bold text-foreground mb-6 flex items-center gap-2">
                             <BookOpen size={20} className="text-foreground" strokeWidth={3} />
@@ -329,7 +329,7 @@ export default function Dashboard() {
                                             {subject.progress}%
                                         </span>
                                     </div>
-                                    <div className="h-3 bg-background border-2 border-border rounded-full overflow-hidden">
+                                    <div className="h-3 bg-background rounded-full overflow-hidden">
                                         <motion.div
                                             initial={{ width: 0 }}
                                             animate={{ width: subject.progress + '%' }}
@@ -348,7 +348,7 @@ export default function Dashboard() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.6 }}
-                        className="bg-secondary-background border-2 border-border rounded-base p-6 shadow-shadow"
+                        className="bg-secondary-background rounded-base p-6 shadow-shadow"
                     >
                         <h3 className="text-lg font-bold text-foreground mb-6 flex items-center gap-2">
                             <Award size={20} className="text-foreground" strokeWidth={3} />
@@ -380,13 +380,13 @@ export default function Dashboard() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.65 }}
-                    className="bg-secondary-background border-2 border-border rounded-base p-6 mb-8 shadow-shadow"
+                    className="bg-secondary-background rounded-base p-6 mb-8 shadow-shadow"
                 >
                     <h3 className="text-lg font-bold text-foreground mb-4">
                         Level Progress
                     </h3>
                     <div className="flex items-center gap-4">
-                        <div className="font-display text-4xl font-bold text-foreground bg-accent px-3 border-2 border-border rounded-base shadow-shadow-sm">
+                        <div className="font-display text-4xl font-bold text-foreground bg-accent px-3 rounded-base shadow-shadow-sm">
                             Lv.{progress.level}
                         </div>
                         <div className="flex-1">
@@ -394,7 +394,7 @@ export default function Dashboard() {
                                 <span className="text-sm text-muted">{progress.xp} XP</span>
                                 <span className="text-sm text-muted">{(progress.level) * 100} XP</span>
                             </div>
-                            <div className="h-4 bg-background border-2 border-border rounded-full overflow-hidden">
+                            <div className="h-4 bg-background rounded-full overflow-hidden">
                                 <motion.div
                                     initial={{ width: 0 }}
                                     animate={{ width: levelProgress + '%' }}
@@ -414,7 +414,7 @@ export default function Dashboard() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.7 }}
-                    className="bg-secondary-background border-2 border-border rounded-base p-6 shadow-shadow"
+                    className="bg-secondary-background rounded-base p-6 shadow-shadow"
                 >
                     <h3 className="text-lg font-bold text-foreground mb-6 flex items-center gap-2">
                         <Clock size={20} className="text-foreground" strokeWidth={3} />
@@ -423,13 +423,13 @@ export default function Dashboard() {
                     {progress.recentActivities.length > 0 ? (
                         <div className="space-y-3">
                             {progress.recentActivities.map((activity: any) => (
-                                <div key={activity.id} className="flex items-center gap-4 p-3 rounded-base bg-background border-2 border-border hover:bg-main/30 transition-colors">
+                                <div key={activity.id} className="flex items-center gap-4 p-3 rounded-base bg-background hover:bg-main/30 transition-colors">
                                     <span className="text-2xl">{activity.icon}</span>
                                     <div className="flex-1">
                                         <p className="text-sm text-foreground">{activity.text}</p>
                                         <p className="text-xs text-muted">{activity.time}</p>
                                     </div>
-                                    <span className="px-2 py-0.5 text-sm font-bold text-foreground bg-accent border-2 border-border rounded-base">{activity.xp}</span>
+                                    <span className="px-2 py-0.5 text-sm font-bold text-foreground bg-accent rounded-base">{activity.xp}</span>
                                 </div>
                             ))}
                         </div>

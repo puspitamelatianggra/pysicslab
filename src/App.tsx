@@ -144,32 +144,32 @@ function App() {
 function LoginPageLocal() {
     return (
         <div className="min-h-screen flex items-center justify-center p-4">
-            <div className="bg-secondary-background border-2 border-border rounded-base p-8 max-w-md w-full text-center shadow-shadow">
+            <div className="bg-secondary-background rounded-[28px] p-8 max-w-md w-full text-center shadow-shadow-lg">
                 <div className="text-6xl mb-4">🔐</div>
                 <h2 className="text-3xl font-bold text-foreground mb-4">
                     Mode Lokal Aktif
                 </h2>
                 <p className="text-muted mb-6">
-                    Website sedang berjalan dalam <strong className="bg-main px-1 rounded-base text-foreground">mode lokal</strong>.
+                    Website sedang berjalan dalam <strong className="bg-main px-2 rounded-full text-foreground">mode lokal</strong>.
                     Data tersimpan di browser Anda. Untuk fitur login dan leaderboard global,
                     silakan setup Supabase terlebih dahulu.
                 </p>
                 <div className="space-y-3">
                     <a
                         href="#/materials"
-                        className="block w-full py-4 bg-accent text-foreground font-bold border-2 border-border rounded-base shadow-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-shadow-sm transition-all"
+                        className="block w-full py-4 bg-accent text-foreground font-bold rounded-full shadow-shadow hover:-translate-y-1 hover:shadow-shadow-lg transition-all"
                     >
                         Mulai Belajar Materi
                     </a>
                     <a
                         href="#/lab"
-                        className="block w-full py-4 bg-secondary-background text-foreground font-bold border-2 border-border rounded-base shadow-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-shadow-sm transition-all"
+                        className="block w-full py-4 bg-secondary-background text-foreground font-bold rounded-full shadow-shadow hover:-translate-y-1 hover:shadow-shadow-lg transition-all"
                     >
                         Coba Lab Virtual
                     </a>
                     <a
                         href="#/"
-                        className="block w-full py-4 bg-background text-foreground font-bold border-2 border-border rounded-base shadow-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-shadow-sm transition-all"
+                        className="block w-full py-4 bg-background text-foreground font-bold rounded-full shadow-shadow hover:-translate-y-1 hover:shadow-shadow-lg transition-all"
                     >
                         Kembali ke Beranda
                     </a>

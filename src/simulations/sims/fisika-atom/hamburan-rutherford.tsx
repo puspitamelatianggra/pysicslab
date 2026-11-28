@@ -406,7 +406,7 @@ export default function HamburanRutherford() {
         ctx.lineWidth = 1;
         ctx.strokeStyle = c.kisi;
         ctx.fillStyle = c.redup;
-        ctx.font = '500 11px "Space Grotesk", Arial, sans-serif';
+        ctx.font = '500 11px "Plus Jakarta Sans", Arial, sans-serif';
         ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
         for (let v = 0; v <= puncak + 1e-9; v += langkah) {

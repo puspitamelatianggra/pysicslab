@@ -22,8 +22,8 @@ const NADA = {
 
 export function Panel({ judul, ikon, nada = 'netral', aksi, children, className = '' }: PanelProps) {
     return (
-        <section className={`bg-secondary-background border-2 border-border rounded-base ${className}`}>
-            <div className={`flex items-center justify-between gap-3 px-4 py-2.5 border-b-2 border-border rounded-t-[3px] ${NADA[nada]}`}>
+        <section className={`bg-secondary-background rounded-base shadow-shadow-sm overflow-hidden ${className}`}>
+            <div className={`flex items-center justify-between gap-3 px-4 py-2.5 ${NADA[nada]}`}>
                 <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
                     {ikon}
                     {judul}
@@ -63,7 +63,7 @@ export function Slider({ label, simbol, nilai, min, maks, langkah = 1, satuan = 
                     {label}
                     {simbol && <span className="font-display font-bold"> ({simbol})</span>}
                 </label>
-                <output htmlFor={id} className="font-display text-sm font-bold text-foreground bg-main border-2 border-border rounded-base px-2 py-0.5 tabular-nums whitespace-nowrap">
+                <output htmlFor={id} className="font-display text-sm font-bold text-foreground bg-main rounded-full px-2.5 py-0.5 tabular-nums whitespace-nowrap">
                     {angka(nilai, d)}{satuan && ` ${satuan}`}
                 </output>
             </div>
@@ -88,7 +88,8 @@ export function Slider({ label, simbol, nilai, min, maks, langkah = 1, satuan = 
 interface PilihanProps<T extends string | number> {
     label: string;
     nilai: T;
-    pilihan: { nilai: T; label: string }[];
+    /** `ikon` boleh diisi gambar kecil (misalnya simbol komponen listrik) yang tampil sebelum label */
+    pilihan: { nilai: T; label: string; ikon?: ReactNode }[];
     onUbah: (nilai: T) => void;
     /** Sembunyikan label secara visual (tetap terbaca pembaca layar) */
     labelTersembunyi?: boolean;
@@ -107,11 +108,12 @@ export function Pilihan<T extends string | number>({ label, nilai, pilihan, onUb
                             type="button"
                             aria-pressed={aktif}
                             onClick={() => onUbah(p.nilai)}
-                            className={`min-h-11 px-3 rounded-base border-2 border-border text-sm font-semibold text-foreground transition-all ${aktif
+                            className={`inline-flex items-center gap-2 min-h-11 px-4 rounded-full text-sm font-semibold text-foreground transition-all ${aktif
                                 ? 'bg-main shadow-shadow-sm'
-                                : 'bg-secondary-background hover:bg-background active:translate-x-[1px] active:translate-y-[1px]'
+                                : 'bg-background hover:bg-cobalt-soft active:translate-y-px'
                                 }`}
                         >
+                            {p.ikon}
                             {p.label}
                         </button>
                     );
@@ -145,10 +147,10 @@ export function Sakelar({ label, aktif, onUbah, catatan, teksAktif = 'Ya', teksM
                     aria-checked={aktif}
                     aria-labelledby={id}
                     onClick={() => onUbah(!aktif)}
-                    className={`shrink-0 inline-flex items-center gap-1.5 min-w-[68px] h-9 px-[3px] rounded-base border-2 border-border transition-colors ${aktif ? 'flex-row-reverse bg-accent' : 'bg-background hover:bg-secondary-background'}`}
+                    className={`shrink-0 inline-flex items-center gap-1.5 min-w-[68px] h-9 px-[4px] rounded-full transition-colors ${aktif ? 'flex-row-reverse bg-accent' : 'bg-background hover:bg-secondary-background'}`}
                 >
                     {/* Lebar sakelar mengikuti panjang teksnya; tombol geser pindah sisi saat aktif */}
-                    <span aria-hidden="true" className="shrink-0 w-6 h-6 rounded-[3px] border-2 border-border bg-secondary-background" />
+                    <span aria-hidden="true" className="shrink-0 w-6 h-6 rounded-full bg-secondary-background shadow-shadow-sm" />
                     <span aria-hidden="true" className="flex-1 px-1 text-center text-[11px] font-bold text-foreground whitespace-nowrap">
                         {aktif ? teksAktif : teksMati}
                     </span>
@@ -185,7 +187,7 @@ export function Tombol({ children, onClick, jenis = 'biasa', nonaktif, ariaLabel
             onClick={onClick}
             disabled={nonaktif}
             aria-label={ariaLabel}
-            className={`inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-base border-2 border-border text-sm font-bold text-foreground shadow-shadow-sm transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none disabled:opacity-40 disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:shadow-shadow-sm ${JENIS_TOMBOL[jenis]} ${className}`}
+            className={`inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-full text-sm font-bold text-foreground shadow-shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-shadow disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-shadow-sm ${JENIS_TOMBOL[jenis]} ${className}`}
         >
             {children}
         </button>
@@ -205,7 +207,7 @@ interface BacaanProps {
 export function Bacaan({ label, nilai, satuan, sorot }: BacaanProps) {
     const latar = sorot === 'lime' ? 'bg-main' : sorot === 'oranye' ? 'bg-accent' : 'bg-background';
     return (
-        <div className={`border-2 border-border rounded-base px-3 py-2 ${latar}`}>
+        <div className={`rounded-2xl px-3 py-2 ${latar}`}>
             <div className={`text-xs font-semibold ${sorot ? 'text-foreground' : 'text-muted'}`}>{label}</div>
             <div className="font-display text-lg font-bold text-foreground tabular-nums leading-tight">
                 {nilai}

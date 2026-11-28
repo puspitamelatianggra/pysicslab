@@ -5,8 +5,8 @@ export interface WarnaSim {
     latar: string;      // putih, latar panggung
     krem: string;       // isi benda netral
     gelap: string;      // garis tepi, teks, vektor utama
-    lime: string;       // identitas 1
-    oranye: string;     // identitas 2: panas, muatan positif, komponen vektor
+    lime: string;       // aksen lime
+    oranye: string;     // aksen coral: panas, muatan positif, komponen vektor
     oranyeLembut: string;
     redup: string;      // teks sekunder, jejak lama
     biru: string;       // dingin, muatan negatif
@@ -15,14 +15,14 @@ export interface WarnaSim {
 
 const CADANGAN: WarnaSim = {
     latar: '#FFFFFF',
-    krem: '#FFF7ED',
-    gelap: '#1A1A1A',
-    lime: '#C5FA00',
-    oranye: '#FF6B00',
-    oranyeLembut: '#FFE8D6',
-    redup: '#475569',
-    biru: '#2563EB',
-    kisi: '#DDD8CF',
+    krem: '#EDF1F5',
+    gelap: '#111827',
+    lime: '#B8F300',
+    oranye: '#FF4D2D',
+    oranyeLembut: '#FFE1DA',
+    redup: '#4B5563',
+    biru: '#1D5CE5',
+    kisi: '#D5DCE4',
 };
 
 let tembolok: WarnaSim | null = null;
@@ -46,8 +46,8 @@ export function warnaSim(): WarnaSim {
     return tembolok;
 }
 
-// Angka dan label besaran memakai font judul; teks biasa memakai font isi.
-export const FONT_ANGKA = '"Space Grotesk", Arial, sans-serif';
+// Angka, label besaran, dan teks biasa sama-sama memakai Plus Jakarta Sans.
+export const FONT_ANGKA = '"Plus Jakarta Sans", Arial, sans-serif';
 export const FONT_TEKS = '"Plus Jakarta Sans", Arial, sans-serif';
 
 // true kalau pengguna meminta animasi dikurangi. Simulasi yang biasanya langsung

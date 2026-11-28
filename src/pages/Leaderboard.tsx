@@ -66,7 +66,7 @@ export default function Leaderboard() {
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="mb-6 bg-main border-2 border-border rounded-base p-4 shadow-shadow-sm"
+                        className="mb-6 bg-main rounded-base p-4 shadow-shadow-sm"
                     >
                         <div className="flex items-start gap-3">
                             <Info size={20} className="text-foreground flex-shrink-0 mt-0.5" strokeWidth={3} />
@@ -88,9 +88,9 @@ export default function Leaderboard() {
                     <div className="grid grid-cols-3 gap-4 mb-8">
                         {[leaderboardData[1], leaderboardData[0], leaderboardData[2]].map((player, index) => {
                             const positions = [
-                                { height: 'h-32', order: 'order-1', color: 'from-gray-300 to-gray-400', icon: Medal },
-                                { height: 'h-40', order: 'order-2', color: 'from-yellow-400 to-yellow-600', icon: Crown },
-                                { height: 'h-28', order: 'order-3', color: 'from-orange-400 to-orange-600', icon: Medal },
+                                { height: 'h-32', order: 'order-1', color: 'bg-cobalt text-white', icon: Medal },
+                                { height: 'h-40', order: 'order-2', color: 'bg-mustard text-foreground', icon: Crown },
+                                { height: 'h-28', order: 'order-3', color: 'bg-accent text-foreground', icon: Medal },
                             ];
                             const pos = positions[index];
                             const Icon = pos.icon;
@@ -112,10 +112,10 @@ export default function Leaderboard() {
                                     <p className="text-xs text-muted mb-2">
                                         {player.xp} XP
                                     </p>
-                                    <div className={`w-full ${pos.height} bg-gradient-to-t ${pos.color} rounded-t-base flex items-center justify-center`}>
-                                        <Icon size={24} className="text-white" />
+                                    <div className={`w-full ${pos.height} ${pos.color} rounded-t-[24px] flex items-center justify-center`}>
+                                        <Icon size={28} strokeWidth={2.5} />
                                     </div>
-                                    <div className="w-full bg-secondary-background border-2 border-border rounded-b-base p-2 text-center">
+                                    <div className="w-full bg-secondary-background rounded-b-[24px] shadow-shadow-sm p-2 text-center">
                                         <span className="text-lg font-bold text-foreground">
                                             #{index === 0 ? 2 : index === 1 ? 1 : 3}
                                         </span>
@@ -131,15 +131,15 @@ export default function Leaderboard() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.5 }}
-                    className="bg-secondary-background border-2 border-border rounded-base overflow-hidden shadow-shadow"
+                    className="bg-secondary-background rounded-base overflow-hidden shadow-shadow"
                 >
-                    <div className="p-4 border-b-2 border-border bg-main">
+                    <div className="p-4 border-b-2 border-background bg-main">
                         <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
                             <Trophy size={20} className="text-foreground" strokeWidth={3} />
                             Peringkat Lengkap
                         </h3>
                     </div>
-                    <div className="divide-y-[3px] divide-border">
+                    <div className="divide-y-2 divide-background">
                         {leaderboardData.map((player, index) => (
                             <motion.div
                                 key={player.id}
@@ -149,15 +149,15 @@ export default function Leaderboard() {
                                 className="flex items-center gap-4 p-4 hover:bg-background transition-colors"
                             >
                                 {/* Rank */}
-                                <div className={`w-8 h-8 rounded-base flex items-center justify-center text-sm font-bold ${index < 3
-                                    ? 'bg-gradient-to-br from-yellow-400/20 to-orange-400/20 text-foreground border-2 border-border'
-                                    : 'bg-background text-foreground border-2 border-border'
+                                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${index < 3
+                                    ? 'bg-mustard text-foreground'
+                                    : 'bg-background text-foreground'
                                     }`}>
                                     {index + 1}
                                 </div>
 
                                 {/* Avatar */}
-                                <div className="w-10 h-10 rounded-full bg-main border-2 border-border flex items-center justify-center text-lg">
+                                <div className="w-10 h-10 rounded-full bg-main flex items-center justify-center text-lg">
                                     {player.level >= 10 ? '👑' : player.level >= 7 ? '💎' : player.level >= 5 ? '🧠' : player.level >= 3 ? '⚡' : '🌱'}
                                 </div>
 
