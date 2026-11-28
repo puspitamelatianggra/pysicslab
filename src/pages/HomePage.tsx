@@ -130,8 +130,8 @@ export default function HomePage() {
                             </div>
 
                             {/* Headline */}
-                            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-foreground mb-5 leading-[1.05]">
-                                Belajar <span className="bg-accent text-white px-3 rounded-2xl box-decoration-clone">Fisika</span> & <span className="bg-main px-3 rounded-2xl box-decoration-clone">Matematika</span>
+                            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-foreground mb-5 leading-[1.12]">
+                                Belajar <span className="inline-block bg-accent text-white leading-[0.95] px-2 pb-1 rounded-xl">Fisika</span> & <span className="inline-block bg-main leading-[0.95] px-2 pb-1 rounded-xl">Matematika</span>
                                 <br />
                                 Jadi Lebih Menyenangkan
                             </h1>

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Atom, ChevronDown, LogOut } from 'lucide-react';
+import { Menu, X, Zap, ChevronDown, LogOut } from 'lucide-react';
 import { logoutStudent, isSupabaseConfigured } from '../utils/supabaseStorage';
 import { supabase } from '../lib/supabase';
 
@@ -224,8 +224,8 @@ export default function Navbar() {
                 <div className="flex items-center justify-between gap-4 h-[72px]">
                     {/* Logo */}
                     <Link to="/" className="flex items-center gap-2 shrink-0">
-                        <div className="w-10 h-10 bg-accent rounded-full flex items-center justify-center">
-                            <Atom size={22} className="text-foreground" strokeWidth={2.5} />
+                        <div className="w-10 h-10 bg-main rounded-full flex items-center justify-center">
+                            <Zap size={22} className="text-foreground" strokeWidth={3} />
                         </div>
                         <span className="font-display text-xl font-extrabold tracking-tight text-foreground">
                             Fermions+
